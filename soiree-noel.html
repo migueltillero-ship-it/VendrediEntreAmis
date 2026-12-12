@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soirée de Noël · Vendredi entre Amis</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --vert: #0b3327;
+    --vert2: #072018;
+    --rouge: #8c2f39;
+    --or: #e8c87a;
+    --or-doux: #c5a059;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: radial-gradient(circle at 50% 15%, var(--vert) 0%, var(--vert2) 65%, #020c08 100%);
+    color: #fdf8ee;
+    font-family: 'Cormorant Garamond', serif;
+    overflow: hidden;
+  }
+  #flocons { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .flocon {
+    position: absolute; top: -2vh; color: rgba(255,255,255,0.75);
+    font-size: 1.2rem; animation: tomber linear infinite;
+  }
+  @keyframes tomber {
+    to { transform: translateY(105vh) translateX(var(--derive, 0px)); }
+  }
+
+  #deck { position: relative; z-index: 2; height: 100vh; width: 100vw; }
+  .slide {
+    position: absolute; inset: 0; display: none;
+    flex-direction: column; align-items: center; justify-content: center;
+    padding: 3vh 6vw; text-align: center;
+  }
+  .slide.active { display: flex; }
+
+  .eyebrow {
+    font-family: 'Syne', sans-serif; font-size: clamp(0.8rem, 1.3vw, 1rem);
+    letter-spacing: 0.25em; text-transform: uppercase; color: var(--or);
+    margin-bottom: 1.2rem;
+  }
+  h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); margin: 0 0 1rem; font-weight: 600; color: #fff; }
+  h2 { font-size: clamp(1.8rem, 4.5vw, 3rem); margin: 0 0 1.3rem; font-weight: 600; color: #fff; }
+  .lead { font-size: clamp(1.15rem, 2.3vw, 1.6rem); line-height: 1.7; color: rgba(255,255,255,0.92); max-width: 70ch; margin: 0 auto; }
+  .citation {
+    font-style: italic; font-size: clamp(1.3rem, 3vw, 2rem); color: var(--or);
+    background: rgba(0,0,0,0.25); border-left: 4px solid var(--or-doux);
+    padding: 1.2rem 1.8rem; margin: 1.6rem auto 0; max-width: 60ch; text-align: left;
+  }
+
+  .carte {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(232,200,122,0.35);
+    border-radius: 16px; padding: clamp(1.4rem, 3vw, 2.4rem); max-width: 50rem; width: 100%;
+  }
+  .grille-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 60rem; width: 100%; }
+  @media (max-width: 800px) { .grille-2 { grid-template-columns: 1fr; } }
+
+  .note-facilitateur {
+    margin-top: 1.8rem; font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+    color: rgba(255,255,255,0.75); background: rgba(0,0,0,0.3);
+    border: 1px dashed var(--or-doux); border-radius: 10px; padding: 1rem 1.4rem;
+    max-width: 60ch; text-align: left;
+  }
+  .note-facilitateur strong { color: var(--or); }
+
+  iframe.video { width: min(80vw, 900px); aspect-ratio: 16/9; border: 0; border-radius: 14px; margin-top: 1.5rem; }
+
+  /* Navigation */
+  #nav {
+    position: fixed; bottom: 2.5vh; left: 0; right: 0; z-index: 3;
+    display: flex; align-items: center; justify-content: center; gap: 1.5rem;
+  }
+  .btn-nav {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem;
+    background: var(--or-doux); color: #0b3327; border: none; border-radius: 50px;
+    padding: 0.9rem 1.8rem; cursor: pointer; min-height: 3.2rem; min-width: 3.2rem;
+    transition: transform .15s ease;
+  }
+  .btn-nav:hover { transform: scale(1.05); }
+  .btn-nav:disabled { opacity: 0.35; cursor: default; transform: none; }
+  #points { display: flex; gap: 0.5rem; }
+  .point { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: rgba(255,255,255,0.3); }
+  .point.actif { background: var(--or); }
+
+  #compteur {
+    position: fixed; top: 2.5vh; right: 3vw; z-index: 3;
+    font-family: 'Syne', sans-serif; font-size: 0.95rem; color: rgba(255,255,255,0.6);
+  }
+  #retour {
+    position: fixed; top: 2.5vh; left: 3vw; z-index: 3;
+    color: rgba(255,255,255,0.6); text-decoration: none; font-family: 'Syne', sans-serif; font-size: 0.95rem;
+  }
+  #retour:hover { color: var(--or); }
+
+  ul.liste-large { text-align: left; max-width: 55ch; font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.9; }
+</style>
+</head>
+<body>
+
+<div id="flocons"></div>
+<a id="retour" href="mur.html"><i class="fa-solid fa-arrow-left"></i> Retour au site</a>
+<div id="compteur"></div>
+
+<div id="deck">
+
+  <!-- Slide 1 : Titre -->
+  <section class="slide active">
+    <span class="eyebrow">Vendredi entre Amis</span>
+    <h1>🎄 Joyeuse Soirée de Noël 🎄</h1>
+    <p class="lead">Ce soir, on se retrouve pour célébrer, parler, rire et partager — comme toujours, en français, entre amis.</p>
+  </section>
+
+  <!-- Slide 2 : Accueil -->
+  <section class="slide">
+    <span class="eyebrow">Pour commencer</span>
+    <h2>Bienvenue à tous ! 👋</h2>
+    <p class="citation">« Comment allez-vous, en ce vendredi de fêtes ? »</p>
+    <p class="lead">Chacun partage en une ou deux phrases : comment se passe votre semaine, et qu'est-ce qui vous met déjà dans l'esprit de Noël ?</p>
+    <div class="note-facilitateur"><strong>Note pour Miguel :</strong> tour de table libre, sans ordre imposé — laissez le silence s'il le faut, quelqu'un prendra la parole.</div>
+  </section>
+
+  <!-- Slide 3 : Rappel semaine dernière -->
+  <section class="slide">
+    <span class="eyebrow">On se souvient</span>
+    <h2>La semaine dernière : la lettre au Père Noël 🎅✉️</h2>
+    <p class="lead">Je vous avais proposé d'écrire une lettre — au Père Noël, à l'Enfant Jésus, ou tout simplement une lettre de Noël.</p>
+    <div class="carte" style="margin-top:1.5rem;">
+      <p class="lead" style="margin:0;">Qui l'a écrite ? Qui veut nous en partager un extrait, une phrase, ou juste l'idée principale ? Et pour celles et ceux qui ne l'ont pas encore fait — pas de souci, on a toute la soirée pour s'inspirer !</p>
+    </div>
+    <div class="note-facilitateur"><strong>Note pour Miguel :</strong> invitez 2-3 personnes à partager spontanément ; valorisez autant ceux qui l'ont écrite que ceux qui n'ont pas eu le temps.</div>
+  </section>
+
+  <!-- Slide 4 : Vidéo culture -->
+  <section class="slide">
+    <span class="eyebrow">Culture & Noël</span>
+    <h2>Un petit voyage en images 🎬</h2>
+    <p class="lead">Vocabulaire et traditions de Noël en France — regardons ensemble, puis on en discute : qu'est-ce qui vous surprend ? Qu'est-ce qui ressemble à vos traditions à vous ?</p>
+    <iframe class="video" src="https://www.youtube.com/embed/78CIu0CizzM" title="Fêtes de Noël en France" allowfullscreen loading="lazy"></iframe>
+    <div class="note-facilitateur"><strong>Note pour Miguel :</strong> prévisualisez la vidéo avant la séance (durée/ton non vérifiés en détail) — coupez le son de votre côté et activez celui de la plateforme de visio au moment de la projeter.</div>
+  </section>
+
+  <!-- Slide 5 : Jeu / dynamique -->
+  <section class="slide">
+    <span class="eyebrow">À vous de jouer</span>
+    <h2>Dynamique de groupe 🎭</h2>
+    <div class="grille-2">
+      <div class="carte">
+        <h3 style="color:var(--or); margin-top:0;"><i class="fa-solid fa-masks-theater"></i> Jeu 1 — Mime de Noël</h3>
+        <p style="font-size:1.05rem; line-height:1.7; text-align:left;">Une personne mime un mot ou une expression de Noël (le sapin, déballer un cadeau, le réveillon, patiner...) sans parler — les autres devinent en français. Chacun son tour.</p>
+      </div>
+      <div class="carte">
+        <h3 style="color:var(--or); margin-top:0;"><i class="fa-solid fa-store"></i> Jeu 2 — Au marché de Noël</h3>
+        <p style="font-size:1.05rem; line-height:1.7; text-align:left;">En binômes (salles séparées si possible) : l'un vend, l'autre achète un cadeau au marché de Noël. Négociez, décrivez l'objet, marchandez — puis on rejoue une scène devant tout le monde.</p>
+      </div>
+    </div>
+    <div class="note-facilitateur"><strong>Note pour Miguel :</strong> choisissez le jeu selon l'énergie du groupe ce soir — le Mime demande moins de préparation, le Marché encourage plus de phrases complètes (idéal B2).</div>
+  </section>
+
+  <!-- Slide 6 : Clôture -->
+  <section class="slide">
+    <span class="eyebrow">Avant de se quitter</span>
+    <h2>Merci d'être là ✨</h2>
+    <p class="lead">Joyeuses fêtes à chacun d'entre vous. On se retrouve vendredi prochain, comme toujours — entre amis.</p>
+    <p class="citation">🎄 Joyeux Noël et à très bientôt ! 🎄</p>
+  </section>
+
+</div>
+
+<div id="nav">
+  <button id="btnPrev" class="btn-nav" aria-label="Précédent"><i class="fa-solid fa-chevron-left"></i></button>
+  <div id="points"></div>
+  <button id="btnNext" class="btn-nav" aria-label="Suivant"><i class="fa-solid fa-chevron-right"></i></button>
+</div>
+
+<script>
+(function () {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const points = document.getElementById('points');
+  const compteur = document.getElementById('compteur');
+  let i = 0;
+
+  slides.forEach((_, idx) => {
+    const p = document.createElement('div');
+    p.className = 'point' + (idx === 0 ? ' actif' : '');
+    points.appendChild(p);
+  });
+
+  function afficher() {
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+    Array.from(points.children).forEach((p, idx) => p.classList.toggle('actif', idx === i));
+    compteur.textContent = (i + 1) + ' / ' + slides.length;
+    document.getElementById('btnPrev').disabled = i === 0;
+    document.getElementById('btnNext').disabled = i === slides.length - 1;
+  }
+
+  document.getElementById('btnPrev').addEventListener('click', () => { if (i > 0) { i--; afficher(); } });
+  document.getElementById('btnNext').addEventListener('click', () => { if (i < slides.length - 1) { i++; afficher(); } });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { if (i < slides.length - 1) { i++; afficher(); } }
+    if (e.key === 'ArrowLeft') { if (i > 0) { i--; afficher(); } }
+  });
+  afficher();
+
+  // Neige légère
+  const champ = document.getElementById('flocons');
+  const symboles = ['❄', '❅', '❆'];
+  for (let n = 0; n < 28; n++) {
+    const f = document.createElement('div');
+    f.className = 'flocon';
+    f.textContent = symboles[Math.floor(Math.random() * symboles.length)];
+    f.style.left = Math.random() * 100 + 'vw';
+    f.style.fontSize = (0.8 + Math.random() * 1.4) + 'rem';
+    f.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+    f.style.setProperty('--derive', (Math.random() * 60 - 30) + 'px');
+    const duree = 10 + Math.random() * 12;
+    f.style.animationDuration = duree + 's';
+    f.style.animationDelay = (-Math.random() * duree) + 's';
+    champ.appendChild(f);
+  }
+})();
+</script>
+
+</body>
+</html>
