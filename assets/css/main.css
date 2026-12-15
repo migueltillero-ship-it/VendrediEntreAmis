@@ -151,7 +151,7 @@ footer#club-footer{
     display: flex; flex-direction: column; gap: .8rem;
     position: absolute; top: 100%; left: 0; right: 0;
     max-height: calc(100vh - 4rem); max-height: calc(100dvh - 4rem); overflow-y: auto; overscroll-behavior: contain;
-    padding: .7rem 1rem 1rem; background: rgba(255,255,255,0.97); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    padding: .7rem 1rem 1rem; background: #fbfcfa; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
   }
   .topbar-menu #tabs { order: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: .45rem; }
