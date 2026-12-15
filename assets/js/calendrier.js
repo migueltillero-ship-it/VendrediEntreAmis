@@ -6,8 +6,8 @@
 ════════════════════════════════════════════════ */
 const EVENEMENT_CLUB = {
   titre: 'Vendredi entre Amis — Club de conversation en français',
-  lieu: 'En ligne (Zoom) — lien dans le groupe WhatsApp',
-  description: "Chaque vendredi, une conversation. Chaque semaine, une nouvelle destination francophone. Rejoignez-nous sur Zoom : https://us02web.zoom.us/j/2368165321",
+  lieu: 'En ligne (Microsoft Teams) — lien dans le groupe WhatsApp',
+  description: "Chaque vendredi, une conversation. Chaque semaine, une nouvelle destination francophone. Rejoignez-nous sur Teams : https://teams.live.com/meet/9372999036367?p=b7RvqW5VkbEU2g31YI",
   dateLancement: '2026-09-18', // 1er vendredi
   heureDebut: '18:30',         // heure du Mexique (confirmé)
   heureFin: '20:00',           // heure du Mexique (confirmé)

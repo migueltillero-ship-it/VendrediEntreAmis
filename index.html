@@ -74,7 +74,7 @@
   .cta-nouveau-wrap { display: flex; justify-content: center; margin-bottom: 1rem; }
   .btn-reunion { display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.8rem 1.6rem; border-radius: 30px; font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 600; text-decoration: none; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
   .btn-reunion.whatsapp { background: #25D366; color: #fff; }
-  .btn-reunion.zoom { background: #0A84FF; color: #fff; }
+  .btn-reunion.teams { background: #5B5FC7; color: #fff; }
   .btn-reunion.calendrier { background: rgba(255,255,255,0.85); color: #12291c; border: 1px solid var(--gold); }
   .btn-reunion.nouveau { background: var(--gold); color: #12291c; font-size: 0.95rem; padding: 1rem 2rem; box-shadow: 0 6px 22px rgba(165,130,74,0.35); }
   .btn-reunion:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
@@ -135,7 +135,7 @@
 
   /* ═══ PORTADA MÓVIL (≤768px) ═══
      Une seule image, le titre, une phrase et un seul bouton doré.
-     Les accès pratiques (groupe, Zoom, calendrier, horaire) se
+     Les accès pratiques (groupe, Teams, calendrier, horaire) se
      rangent juste en dessous, dans la palette émeraude et or. */
   .portada-mobile, .infos-titre, .barre-seance { display: none; }
   @media (max-width: 768px) {
@@ -190,7 +190,7 @@
     .infos-titre { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 400;
       color: #f4efe3; margin-bottom: 1.1rem; }
     .reuniones-bar { display: grid !important; grid-template-columns: 1fr 1fr; gap: .6rem !important; }
-    .btn-reunion, .btn-reunion.whatsapp, .btn-reunion.zoom, .btn-reunion.calendrier {
+    .btn-reunion, .btn-reunion.whatsapp, .btn-reunion.teams, .btn-reunion.calendrier {
       background: transparent !important; color: #f4efe3 !important; border: 1px solid rgba(216,189,132,.45) !important;
       border-radius: 12px !important; box-shadow: none !important; min-height: 3.1rem;
       justify-content: flex-start; padding: .75rem .9rem !important; font-size: .82rem !important; font-weight: 600;
@@ -306,8 +306,8 @@
       <a href="https://chat.whatsapp.com/DtYaNnlHWktLobKA0tEEdB" target="_blank" class="btn-reunion whatsapp">
         <i class="fa-brands fa-whatsapp"></i> WhatsApp
       </a>
-      <a href="https://us02web.zoom.us/j/2368165321" target="_blank" class="btn-reunion zoom">
-        <i class="fa-solid fa-video"></i> Zoom
+      <a href="https://teams.live.com/meet/9372999036367?p=b7RvqW5VkbEU2g31YI" target="_blank" class="btn-reunion teams">
+        <i class="fa-solid fa-video"></i> Teams
       </a>
       <a href="#" id="btn-calendrier-google" target="_blank" class="btn-reunion calendrier">
         <i class="fa-solid fa-calendar-plus"></i> Ajouter au calendrier
@@ -438,11 +438,11 @@
 
 <footer id="club-footer">© 2026 Vendredi entre amis · Direction Artistique &amp; Pédagogique : Miguel Tillero</footer>
 
-<a class="video-cta-flottant" href="https://us02web.zoom.us/j/2368165321" target="_blank" title="Entrer à la réunion Zoom">Rejoindre<br>la réunion</a>
+<a class="video-cta-flottant" href="https://teams.live.com/meet/9372999036367?p=b7RvqW5VkbEU2g31YI" target="_blank" title="Entrer à la réunion Teams">Rejoindre<br>la réunion</a>
 
 <div class="barre-seance" id="barreSeance" role="status">
   <span><span class="point" aria-hidden="true"></span>La séance est en cours</span>
-  <a href="https://us02web.zoom.us/j/2368165321" target="_blank" rel="noopener">Entrer sur Zoom</a>
+  <a href="https://teams.live.com/meet/9372999036367?p=b7RvqW5VkbEU2g31YI" target="_blank" rel="noopener">Entrer sur Teams</a>
 </div>
 
 <script src="assets/js/calendrier.js"></script>
