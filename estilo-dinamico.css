@@ -220,6 +220,7 @@ main [style*="letter-spacing"][style*="uppercase"] { font-family: 'Space Mono', 
 
 @media (max-width: 768px) {
   .contenedor-slide { margin: 0; padding: 2.25rem 1.25rem 3rem; border: 0; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
+  .topbar-toggle { font-family: 'Space Mono', monospace; font-weight: 400; color: var(--ivoire); border-color: rgba(216,189,132,0.55); }
   .tarjeta-valor { padding: 1.25rem 1.2rem; }
   .tarjeta-valor:hover { transform: none; }
   .rejilla-6 { gap: .8rem; }

@@ -188,6 +188,7 @@ footer#club-footer{
   .topbar-sitio-enlaces a { color: #f4efe3; background: rgba(255,255,255,0.05); border-color: rgba(216,189,132,0.3); }
   .topbar-sitio-enlaces a.club-actual { color: #0b3327; background: #d8bd84; border-color: #d8bd84; }
 
+  main.container { padding-top: 2.25rem; padding-bottom: 3rem; }
   h1 { font-weight: 500; letter-spacing: -0.005em; }
   .eyebrow { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; }
 
