@@ -168,3 +168,36 @@ footer#club-footer{
 }
 @media (max-width: 380px) { .topbar-menu #tabs { grid-template-columns: 1fr; } .topbar-toggle-texte { display: none; } }
 @media (prefers-reduced-motion: reduce) { #topbar, .topbar-toggle-icone span { transition: none; } }
+
+/* ═══ IDENTITÉ UNIQUE ÉMERAUDE ET OR (mobile) ═══
+   Chaque page du club s'ouvre et se ferme sur la même bande émeraude
+   que la portada et que le site de Miguel ; le contenu garde son fond
+   clair, plus reposant pour lire. Même or partout : #d8bd84. */
+@media (max-width: 768px) {
+  #topbar { background: rgba(11,51,39,0.97); border-bottom: 1px solid rgba(216,189,132,0.28); }
+  .brand { color: #f4efe3; }
+  .brand span { color: #d8bd84; }
+  .topbar-toggle { background: transparent; color: #f4efe3; border-color: rgba(216,189,132,0.55); }
+  .topbar-toggle[aria-expanded="true"] { background: #d8bd84; color: #0b3327; border-color: #d8bd84; }
+  .topbar-menu.ouvert { background: #0b3327; border-color: rgba(216,189,132,0.28); }
+  .topbar-menu #tabs a { color: #f4efe3; background: rgba(255,255,255,0.05); border-color: rgba(216,189,132,0.3); }
+  .topbar-menu #tabs a.active { background: #d8bd84; color: #0b3327; border-color: #d8bd84; }
+  .topbar-sitio { border-top-color: rgba(216,189,132,0.35); }
+  .topbar-sitio-titulo { color: #f4efe3; }
+  .topbar-sitio-titulo em { color: #d8bd84; }
+  .topbar-sitio-enlaces a { color: #f4efe3; background: rgba(255,255,255,0.05); border-color: rgba(216,189,132,0.3); }
+  .topbar-sitio-enlaces a.club-actual { color: #0b3327; background: #d8bd84; border-color: #d8bd84; }
+
+  h1 { font-weight: 500; letter-spacing: -0.005em; }
+  .eyebrow { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; }
+
+  footer#club-footer { background: #0b3327; color: rgba(244,239,227,0.7); border-top: 1px solid rgba(216,189,132,0.28); margin-top: 0; padding: 2.25rem 1.25rem calc(2.25rem + env(safe-area-inset-bottom)); }
+  .footer-decouverte { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem .8rem; text-align: left; }
+  .footer-decouverte a { color: #d8bd84; display: flex; align-items: center; min-height: 2.75rem; }
+  .footer-decouverte a:hover, .footer-decouverte a.active { color: #f4efe3; }
+  .footer-copy { margin-top: 1rem; }
+  .footer-copy a { color: #d8bd84; }
+
+  /* Le sélecteur de semaine du Café tient dans l'écran */
+  .week-picker select { width: 100%; max-width: 100%; }
+}

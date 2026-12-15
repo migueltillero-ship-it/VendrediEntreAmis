@@ -1,4 +1,5 @@
-﻿:root {
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+:root {
   --bg-gradient: radial-gradient(circle at 50% 20%, rgba(11,51,39,0.85) 0%, rgba(5,25,19,0.95) 70%, #03110c 100%);
   --em-hondo: #0b3327;
   --em2: #144d3b;
@@ -195,3 +196,34 @@ footer#club-footer {
 }
 @media (max-width: 380px) { .topbar-menu #tabs { grid-template-columns: 1fr; } .topbar-toggle-texte { display: none; } }
 @media (prefers-reduced-motion: reduce) { #topbar, .topbar-toggle-icone span { transition: none; } }
+
+/* ════════ IDENTITÉ UNIQUE ÉMERAUDE ET OR ════════
+   Même hiérarchie que la portada et les pages claires :
+   Cormorant pour les titres, Syne pour lire, Space Mono pour les
+   petites étiquettes ; un seul or (#d8bd84) sur l'émeraude. */
+:root { --gold-claro: #d8bd84; --ivoire: #f4efe3; }
+body { font-family: 'Syne', sans-serif; font-size: 1.05rem; color: var(--ivoire); }
+h1, h2, h3 { font-family: 'Cormorant Garamond', serif; text-shadow: none; color: var(--ivoire); }
+h1 { font-weight: 500; font-size: clamp(2.3rem, 6vw, 3.3rem); line-height: 1.1; letter-spacing: -0.005em; margin: .4rem 0 1.5rem; }
+h2 { font-weight: 500; font-size: clamp(1.7rem, 4.5vw, 2.3rem); line-height: 1.2; }
+h3 { font-weight: 600; font-size: 1.35rem; line-height: 1.25; }
+.brand, .marca { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.3rem; color: var(--ivoire); }
+.brand span, .marca b { color: var(--gold-claro); }
+main [style*="letter-spacing"][style*="uppercase"] { font-family: 'Space Mono', monospace !important; font-size: .72rem !important; letter-spacing: .18em !important; color: var(--gold-claro) !important; }
+.tarjeta-valor { background: rgba(255,255,255,0.03); border: 1px solid rgba(216,189,132,0.35); border-radius: 14px; }
+.tarjeta-valor h3 { color: var(--gold-claro); }
+.tarjeta-valor h3 i { font-size: .95em; margin-right: .2rem; }
+.tarjeta-valor p { font-size: 1rem; line-height: 1.65; color: rgba(244,239,227,0.86); }
+.btn-oro { background: linear-gradient(135deg, #e3cd98, #c5a059); color: #0b3327; border-radius: 999px; padding: .85rem 1.7rem; }
+.btn-oro:hover { background: var(--gold-claro); }
+.topbar-cta { border-radius: 999px; }
+
+@media (max-width: 768px) {
+  .contenedor-slide { margin: 0; padding: 2.25rem 1.25rem 3rem; border: 0; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; }
+  .tarjeta-valor { padding: 1.25rem 1.2rem; }
+  .tarjeta-valor:hover { transform: none; }
+  .rejilla-6 { gap: .8rem; }
+  footer#club-footer { background: #0b3327; border-top: 1px solid rgba(216,189,132,0.28); padding: 2.25rem 1.25rem calc(2.25rem + env(safe-area-inset-bottom)); }
+  .footer-decouverte { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem .8rem; text-align: left; font-family: 'Space Mono', monospace; }
+  .footer-decouverte a { display: flex; align-items: center; min-height: 2.75rem; color: var(--gold-claro); }
+}

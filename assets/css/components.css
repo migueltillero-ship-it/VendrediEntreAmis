@@ -214,3 +214,9 @@
 .stamp .flag{ font-size:1.5rem; }
 .stamp .nom{ font-size:.85rem; margin-top:.3rem; }
 .stamp .estado{ font-family:'Space Mono',monospace; font-size:.72rem; color:var(--muted); margin-top:.2rem; }
+
+/* ═══ Toques cómodos en móvil: 44px mínimo para botones y casillas ═══ */
+@media (max-width: 768px) {
+  .btn, .toolbar input, .toolbar select, .dictee-select { min-height: 2.75rem; }
+  input[type="checkbox"] { width: 1.4rem; height: 1.4rem; }
+}
