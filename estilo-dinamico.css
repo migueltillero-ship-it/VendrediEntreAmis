@@ -176,13 +176,13 @@ footer#club-footer {
   .topbar-menu.ouvert {
     display: flex; flex-direction: column; gap: .8rem;
     position: absolute; top: 100%; left: 0; right: 0;
-    max-height: calc(100vh - 4rem); max-height: calc(100dvh - 4rem); overflow-y: auto; overscroll-behavior: contain;
+    max-height: calc(100vh - 4rem); max-height: calc(100dvh - 4rem); overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain;
     padding: .7rem 1rem 1rem; background: #0b3327; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     border-top: 1px solid rgba(197,160,89,0.3); border-bottom: 1px solid rgba(197,160,89,0.3);
   }
   .topbar-menu #tabs { display: grid; grid-template-columns: repeat(2, 1fr); gap: .45rem; }
   .topbar-menu #tabs a { justify-content: center; text-align: center; min-height: 2.75rem; padding: .5rem; font-size: .9rem; background: rgba(255,255,255,0.06); }
-  .topbar-menu .topbar-cta { width: 100%; justify-content: center; }
+  .topbar-menu .topbar-cta { width: auto; align-self: stretch; box-sizing: border-box; justify-content: center; }
   .topbar-sitio { display: block; padding-top: .7rem; border-top: 1px dashed rgba(197,160,89,0.35); }
   .topbar-sitio-titulo { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.05rem; color: #fff; margin: 0 0 .5rem; }
   .topbar-sitio-titulo em { font-style: normal; color: var(--gold); }
