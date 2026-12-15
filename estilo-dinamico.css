@@ -228,3 +228,20 @@ main [style*="letter-spacing"][style*="uppercase"] { font-family: 'Space Mono', 
   .footer-decouverte { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem .8rem; text-align: left; font-family: 'Space Mono', monospace; }
   .footer-decouverte a { display: flex; align-items: center; min-height: 2.75rem; color: var(--gold-claro); }
 }
+
+/* Barra del sitio de Miguel en las páginas oscuras (escritorio) */
+.sitio-barra {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.8rem 1.4rem; flex-wrap: wrap;
+  padding: 0.7rem clamp(1rem, 4.5vw, 6rem); background: #08261d; border-bottom: 1px solid rgba(216,189,132,0.22);
+}
+.sitio-marca { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.4rem; color: var(--ivoire); text-decoration: none; white-space: nowrap; }
+.sitio-marca em { font-style: normal; color: var(--gold-claro); }
+.sitio-barra nav { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; }
+.sitio-barra nav a {
+  font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; white-space: nowrap;
+  padding: 0.5rem 0.85rem; border-radius: 999px; color: var(--ivoire); background: rgba(255,255,255,0.05); border: 1px solid rgba(216,189,132,0.3);
+  transition: background .25s, color .25s, border-color .25s;
+}
+.sitio-barra nav a:hover { color: #0b3327; background: var(--gold-claro); border-color: var(--gold-claro); }
+.sitio-barra nav a.club-actual { color: #0b3327; background: var(--gold-claro); border-color: var(--gold-claro); }
+@media (max-width: 768px) { .sitio-barra { display: none; } }
