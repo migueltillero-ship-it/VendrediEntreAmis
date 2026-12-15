@@ -132,6 +132,95 @@
   .video-cta-flottant { position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 50; width: 88px; height: 88px; border-radius: 50%; background: #0B3327; border: 1px solid var(--gold); color: #fff; font-size: 0.72rem; font-weight: 600; text-align: center; display: flex; align-items: center; justify-content: center; padding: 0.4rem; text-decoration: none; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: transform 0.3s; }
   .video-cta-flottant:hover { background: var(--gold); color: #12291c; transform: scale(1.05); }
   @media(max-width:720px){ .video-cta-flottant{ width:72px; height:72px; font-size:0.62rem; } }
+
+  /* ═══ PORTADA MÓVIL (≤768px) ═══
+     Une seule image, le titre, une phrase et un seul bouton doré.
+     Les accès pratiques (groupe, Zoom, calendrier, horaire) se
+     rangent juste en dessous, dans la palette émeraude et or. */
+  .portada-mobile, .infos-titre, .barre-seance { display: none; }
+  @media (max-width: 768px) {
+    .bloque-video-oficial { display: none !important; }
+    .bloque-texto-debajo > .eyebrow,
+    .bloque-texto-debajo > h1,
+    .bloque-texto-debajo > .manifeste,
+    .bloque-texto-debajo > .cta-nouveau-wrap { display: none !important; }
+    .video-cta-flottant { display: none; }
+
+    .portada-mobile {
+      display: flex; flex-direction: column; justify-content: flex-end;
+      position: relative; margin: 0 -1.5rem 0; min-height: min(86svh, 680px);
+      padding: 2.25rem 1.5rem 2.5rem; overflow: hidden; color: #f4efe3;
+      background: #0b3327 url("assets/images/portada-cafe-mobile.jpg") center 30% / cover no-repeat;
+      isolation: isolate;
+    }
+    .portada-mobile::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(180deg, rgba(11,51,39,0.05) 0%, rgba(11,51,39,0.35) 38%, rgba(8,38,29,0.92) 70%, #08261d 100%);
+    }
+    .portada-eyebrow {
+      font-family: 'Space Mono', monospace; font-size: .72rem; letter-spacing: .22em;
+      text-transform: uppercase; color: #d8bd84; display: flex; align-items: center; gap: .75rem;
+    }
+    .portada-eyebrow::after { content: ""; flex: 0 0 2.5rem; height: 1px; background: rgba(216,189,132,.7); }
+    .portada-mobile h1 {
+      font-family: 'Cormorant Garamond', serif; font-weight: 400; color: #f4efe3;
+      font-size: clamp(3.1rem, 14vw, 4.2rem); line-height: .95; margin: 1rem 0 1.1rem; letter-spacing: -.01em;
+    }
+    .portada-mobile h1 em { display: block; font-style: italic; color: #d8bd84; }
+    .portada-phrase {
+      font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.3rem; line-height: 1.45;
+      color: rgba(244,239,227,.88); max-width: 22rem; margin-bottom: 1.75rem;
+    }
+    .portada-cta {
+      display: flex; align-items: center; justify-content: center; gap: .6rem;
+      min-height: 3.4rem; padding: .9rem 1.5rem; border-radius: 999px;
+      background: linear-gradient(135deg, #e3c98f 0%, #c9a96e 55%, #a5824a 100%); color: #0b3327;
+      font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: .02em;
+      box-shadow: 0 10px 28px rgba(0,0,0,.35);
+    }
+    .portada-cta:focus-visible { outline: 2px solid #f4efe3; outline-offset: 3px; }
+    .portada-horaire {
+      margin-top: 1rem; text-align: center; font-family: 'Space Mono', monospace; font-size: .8rem;
+      color: rgba(244,239,227,.75); letter-spacing: .04em;
+    }
+
+    /* Infos pratiques */
+    .bloque-texto-debajo { margin: 0 -1.5rem 2.5rem !important; padding: 2rem 1.5rem 2.25rem !important;
+      background: #08261d; color: #f4efe3; text-align: left !important; }
+    .infos-titre { display: block; font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 400;
+      color: #f4efe3; margin-bottom: 1.1rem; }
+    .reuniones-bar { display: grid !important; grid-template-columns: 1fr 1fr; gap: .6rem !important; }
+    .btn-reunion, .btn-reunion.whatsapp, .btn-reunion.zoom, .btn-reunion.calendrier {
+      background: transparent !important; color: #f4efe3 !important; border: 1px solid rgba(216,189,132,.45) !important;
+      border-radius: 12px !important; box-shadow: none !important; min-height: 3.1rem;
+      justify-content: flex-start; padding: .75rem .9rem !important; font-size: .82rem !important; font-weight: 600;
+    }
+    .btn-reunion i { color: #d8bd84; font-size: 1rem; width: 1.1rem; text-align: center; }
+    .btn-reunion:hover { transform: none !important; border-color: #d8bd84 !important; }
+    .lancement-badge { display: none; }
+    .fuseaux-wrap { max-width: none !important; margin: 1rem 0 0 !important; background: transparent !important;
+      border: 1px solid rgba(216,189,132,.45) !important; border-radius: 12px !important; padding: 1rem !important; text-align: left !important; }
+    .fuseaux-titre { color: #f4efe3 !important; font-size: .85rem !important; font-weight: 600 !important; margin-bottom: .6rem !important; }
+    .fuseaux-titre i { color: #d8bd84; }
+    .fuseaux-select-wrap { align-items: stretch !important; }
+    .fuseaux-select-wrap label { color: rgba(244,239,227,.7) !important; }
+    #fuseauSelect { max-width: none !important; background: #0b3327 !important; color: #f4efe3 !important;
+      border-color: rgba(216,189,132,.45) !important; }
+    .fuseaux-resultat { color: #d8bd84 !important; text-align: left; }
+
+    /* Barre fine en bas, seulement autour de l'heure de la séance */
+    .barre-seance.visible {
+      display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+      align-items: center; justify-content: space-between; gap: .75rem;
+      padding: .6rem 1rem calc(.6rem + env(safe-area-inset-bottom));
+      background: rgba(8,38,29,.97); border-top: 1px solid rgba(216,189,132,.55); color: #f4efe3;
+      font-size: .82rem;
+    }
+    .barre-seance .point { display: inline-block; width: .5rem; height: .5rem; border-radius: 50%; background: #d8bd84; margin-right: .5rem; }
+    .barre-seance a { flex: 0 0 auto; padding: .55rem 1.1rem; border-radius: 999px; background: #c9a96e; color: #0b3327; font-weight: 700; }
+    body.avec-barre-seance { padding-bottom: 4rem; }
+  }
+  .bloque-texto-debajo h1 { color: var(--em1) !important; }
 </style>
 </head>
 <body>
@@ -139,6 +228,15 @@
 <header id="topbar"><div id="topbar-mount"></div></header>
 
 <main class="container">
+
+  <!-- PORTADA MÓVIL : une image, le titre, une phrase, un bouton -->
+  <section class="portada-mobile" aria-label="Vendredi entre amis">
+    <p class="portada-eyebrow">Club de conversation</p>
+    <h1>Vendredi <em>entre amis</em></h1>
+    <p class="portada-phrase">Chaque vendredi, on parle français sans peur, comme entre amis.</p>
+    <a class="portada-cta" href="https://wa.me/584122465331?text=Bonjour%20Miguel%2C%20je%20suis%20nouveau%2Fnouvelle%20et%20je%20voudrais%20rejoindre%20Vendredi%20entre%20amis%20%21" target="_blank" rel="noopener">Rejoindre le club</a>
+    <p class="portada-horaire">Vendredi · 18h30, heure du Mexique</p>
+  </section>
 
   <!-- BLOQUE 1: EL VÍDEO COMPLETAMENTE LIMPIO Y SEPARADO -->
   <section class="bloque-video-oficial">
@@ -150,6 +248,7 @@
 
   <!-- BLOQUE 2: LOS TEXTOS Y LOS BOTONES EN SU PROPIO ESPACIO -->
   <section class="bloque-texto-debajo">
+    <h2 class="infos-titre">Infos pratiques</h2>
     <p class="eyebrow">Un espace indépendant — Miguel Tillero</p>
     <h1>Vendredi entre amis</h1>
     <p class="manifeste">« Chaque vendredi, une conversation. Chaque semaine, une progression. » Ici, on parle français sans peur, comme entre amis.</p>
@@ -298,6 +397,11 @@
 
 <a class="video-cta-flottant" href="https://us02web.zoom.us/j/2368165321" target="_blank" title="Entrer à la réunion Zoom">Rejoindre<br>la réunion</a>
 
+<div class="barre-seance" id="barreSeance" role="status">
+  <span><span class="point" aria-hidden="true"></span>La séance est en cours</span>
+  <a href="https://us02web.zoom.us/j/2368165321" target="_blank" rel="noopener">Entrer sur Zoom</a>
+</div>
+
 <script src="assets/js/calendrier.js"></script>
 <script src="assets/js/carousel.js"></script>
 <script src="assets/js/data-loader.js"></script>
@@ -306,6 +410,21 @@
 <script src="assets/js/nav.js"></script>
 <script src="assets/js/page-index.js"></script>
 <script>
+
+/* Barre « séance en cours » : le vendredi, de 18h15 à 20h00 (heure du Mexique). */
+function majBarreSeance(){
+  const barre = document.getElementById('barreSeance');
+  if(!barre) return;
+  const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Mexico_City', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+  const get = t => (parts.find(p => p.type === t) || {}).value;
+  const minutes = (parseInt(get('hour'), 10) % 24) * 60 + parseInt(get('minute'), 10);
+  const actif = get('weekday') === 'Fri' && minutes >= 18*60 + 15 && minutes < 20*60;
+  barre.classList.toggle('visible', actif);
+  document.body.classList.toggle('avec-barre-seance', actif);
+}
+document.addEventListener('DOMContentLoaded', majBarreSeance);
+setInterval(majBarreSeance, 60000);
+
 function basculerAudioVideo(){
   const v = document.getElementById('headerVideo');
   const b = document.getElementById('btnAudioVideo');
@@ -326,7 +445,7 @@ function basculerAudioVideo(){
 function tenterSonAutomatique(){
   const v = document.getElementById('headerVideo');
   const b = document.getElementById('btnAudioVideo');
-  if(!v) return;
+  if(!v || !v.offsetParent) return;
   v.muted = false;
   v.volume = 0.8;
   const p = v.play();
@@ -340,7 +459,7 @@ document.addEventListener('DOMContentLoaded', tenterSonAutomatique);
 function activerSonAuPremierGeste(){
   const v = document.getElementById('headerVideo');
   const b = document.getElementById('btnAudioVideo');
-  if(!v || !v.muted) return;
+  if(!v || !v.muted || !v.offsetParent) return;
   v.muted = false;
   v.volume = 0.8;
   v.play().catch(() => {});
