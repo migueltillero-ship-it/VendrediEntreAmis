@@ -149,8 +149,10 @@ footer#club-footer{
   .topbar-menu { display: none; flex: 1 1 100%; }
   .topbar-menu.ouvert {
     display: flex; flex-direction: column; gap: .8rem;
-    max-height: calc(100vh - 4.5rem); max-height: calc(100dvh - 4.5rem); overflow-y: auto; overscroll-behavior: contain;
-    padding: .55rem 0 .9rem; border-top: 1px solid var(--border);
+    position: absolute; top: 100%; left: 0; right: 0;
+    max-height: calc(100vh - 4rem); max-height: calc(100dvh - 4rem); overflow-y: auto; overscroll-behavior: contain;
+    padding: .7rem 1rem 1rem; background: rgba(255,255,255,0.97); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
   }
   .topbar-menu #tabs { order: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: .45rem; }
   .topbar-menu #tabs a { justify-content: center; text-align: center; min-height: 2.75rem; padding: .55rem .5rem; font-size: .92rem; border-color: var(--border); }
