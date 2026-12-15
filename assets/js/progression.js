@@ -22,7 +22,7 @@ function renderPassport(semanas, contenedorId) {
     const div = document.createElement('div');
     div.className = 'stamp' + (visitado ? ' done' : '');
     div.innerHTML = `
-      <div class="flag">${visitado ? '✅' : '⏳'}</div>
+      <div class="flag"><span class="stamp-marque" aria-hidden="true">${visitado ? '<i class="fa-solid fa-check"></i>' : ''}</span><span class="sr-only">${visitado ? 'Escale visitée' : 'Escale à venir'}</span></div>
       <div class="nom">${s.destino}</div>
       <div class="estado">${s.pais}</div>
     `;

@@ -221,6 +221,49 @@
     body.avec-barre-seance { padding-bottom: 4rem; }
   }
   .bloque-texto-debajo h1 { color: var(--em1) !important; }
+
+  /* ═══ PARTIE 2 : portrait, passeport, activités, galerie ═══ */
+  .mot-miguel img.avatar { object-fit: cover; padding: 0; border: 1px solid var(--gold); }
+  .icon-ligne { display: inline-flex; align-items: center; justify-content: center; width: 2.6rem; height: 2.6rem;
+    border-radius: 50%; border: 1px solid var(--border); color: var(--gold2); font-size: 1.05rem !important; }
+  .stamp .flag { display: flex; justify-content: center; }
+  .stamp-marque { width: 1.6rem; height: 1.6rem; border-radius: 50%; border: 1px dashed var(--border);
+    display: inline-flex; align-items: center; justify-content: center; font-size: .75rem; color: var(--muted); }
+  .stamp.done .stamp-marque { border: 1px solid var(--gold); background: var(--gold); color: #fff; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 768px) {
+    /* Galerie : flèches sous les images, à côté des points */
+    .carousel-identite { padding: 0 !important; margin: 2rem 0 2.5rem; }
+    .carousel-slide { width: min(78vw, 320px); }
+    .carousel-arrow { position: static !important; transform: none !important; width: 44px !important; height: 44px !important;
+      box-shadow: none; background: transparent; display: inline-flex; }
+    .carousel-identite { display: grid; grid-template-columns: auto 1fr auto; align-items: center; column-gap: .75rem; }
+    .carousel-track { grid-column: 1 / -1; grid-row: 1; padding-left: 1.5rem; padding-right: 1.5rem; margin: 0 -1.5rem; scroll-padding: 0 1.5rem; }
+    .carousel-arrow.prev { grid-column: 1; grid-row: 2; }
+    .carousel-dots { grid-column: 2; grid-row: 2; margin-top: 0; }
+    .carousel-arrow.next { grid-column: 3; grid-row: 2; }
+    .carousel-dots button { width: 9px; height: 9px; }
+    .carousel-dots button.active { width: 24px; }
+
+    /* Passeport compact : tout visible d'un coup d'œil */
+    .passport-grid { grid-template-columns: repeat(3, 1fr) !important; gap: .45rem !important; }
+    .stamp { padding: .55rem .35rem !important; border-radius: 10px; }
+    .stamp .nom { font-size: .78rem !important; line-height: 1.25; margin-top: .25rem; }
+    .stamp .estado { font-size: .62rem !important; line-height: 1.25; }
+
+    /* Activités : un sommaire élégant, une ligne par activité */
+    .activites-liste { display: block !important; border-top: 1px solid var(--border); margin-top: 1rem; }
+    .activites-liste .card { position: relative; display: grid; grid-template-columns: 2.6rem 1fr 1rem; column-gap: .9rem;
+      align-items: center; background: transparent; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: .85rem 0; }
+    .activites-liste .card .icon { grid-row: 1 / span 2; }
+    .activites-liste .card h3 { margin: 0 !important; font-size: 1.2rem; grid-column: 2; }
+    .activites-liste .card p { grid-column: 2; margin: .1rem 0 0; font-size: .85rem; line-height: 1.4; color: var(--muted);
+      display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+    .activites-liste .card .btn { position: absolute; inset: 0; margin: 0; background: transparent; color: transparent;
+      border: 0; border-radius: 0; font-size: 0; min-height: 0; padding: 0; }
+    .activites-liste .card::after { content: "\203A"; grid-column: 3; grid-row: 1 / span 2; color: var(--gold2); font-size: 1.6rem; }
+    .activites-liste .card .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
+  }
 </style>
 </head>
 <body>
@@ -313,7 +356,7 @@
     <p class="muted" style="margin-top:1rem;">Prochaine séance : <span id="accueil-proxima"></span></p>
 
     <div class="mot-miguel">
-      <div class="avatar">MT</div>
+      <img class="avatar" src="assets/images/portrait-miguel-avatar.jpg" alt="Miguel Tillero" width="64" height="64">
       <div>
         <blockquote>« Ici, on parle français sans peur, entre pairs et passionnés. »</blockquote>
         <footer>Miguel Tillero — Spécialiste FLE, 13 ans d'expérience</footer>
@@ -340,51 +383,51 @@
 
   <h2 style="margin-top:2.5rem;">Explorez nos activités</h2>
   <p class="muted" style="max-width:640px;">Toute une bibliothèque d'exercices, par niveau et par thème, à parcourir librement entre deux vendredis.</p>
-  <div class="grid-cards">
+  <div class="grid-cards activites-liste">
     <div class="card">
-      <span class="icon">☕</span>
+      <span class="icon icon-ligne" aria-hidden="true"><i class="fa-solid fa-mug-saucer"></i></span>
       <h3 style="margin:.5rem 0 0;">Le Café du Vendredi</h3>
       <p>Vocabulaire, expression et culture de chacune des 52 semaines du parcours, à choisir librement.</p>
       <a class="btn secondary" href="pages/cafe.html">Découvrir →</a>
     </div>
     <div class="card">
-      <span class="icon">🎯</span>
+      <span class="icon icon-ligne" aria-hidden="true"><i class="fa-solid fa-bullseye"></i></span>
       <h3 style="margin:.5rem 0 0;">Le Défi de la Semaine</h3>
       <p>Plus de 100 petits défis d'expression, par niveau, pour pratiquer 5 minutes par jour.</p>
       <a class="btn secondary" href="pages/defis.html">Découvrir →</a>
     </div>
     <div class="card">
-      <span class="icon">🎮</span>
+      <span class="icon icon-ligne" aria-hidden="true"><i class="fa-solid fa-puzzle-piece"></i></span>
       <h3 style="margin:.5rem 0 0;">Jeux</h3>
       <p>Un quiz de vocabulaire et d'expressions, plus une sélection de jeux en ligne pour s'amuser en français.</p>
       <a class="btn secondary" href="pages/jeux.html">Découvrir →</a>
     </div>
     <div class="card">
-      <span class="icon">✍️</span>
+      <span class="icon icon-ligne" aria-hidden="true"><i class="fa-solid fa-pen-nib"></i></span>
       <h3 style="margin:.5rem 0 0;">Dictées</h3>
       <p>Des textes à écouter et à écrire, du niveau A1 au niveau C2, avec autocorrection.</p>
       <a class="btn secondary" href="pages/dictees.html">Découvrir →</a>
     </div>
     <div class="card">
-      <span class="icon">💬</span>
+      <span class="icon icon-ligne" aria-hidden="true"><i class="fa-regular fa-comments"></i></span>
       <h3 style="margin:.5rem 0 0;">La Boîte à Expressions</h3>
       <p>Plus de 100 expressions françaises, avec traduction et prononciation, cherchables par mot-clé.</p>
       <a class="btn secondary" href="pages/expressions.html">Découvrir →</a>
     </div>
     <div class="card">
-      <span class="icon">🌍</span>
+      <span class="icon icon-ligne" aria-hidden="true"><i class="fa-solid fa-earth-europe"></i></span>
       <h3 style="margin:.5rem 0 0;">Le Coin Culture</h3>
       <p>Des villes francophones aux grands thèmes de société : toute une collection d'articles culturels.</p>
       <a class="btn secondary" href="pages/culture.html">Découvrir →</a>
     </div>
     <div class="card">
-      <span class="icon">🤝</span>
+      <span class="icon icon-ligne" aria-hidden="true"><i class="fa-regular fa-handshake"></i></span>
       <h3 style="margin:.5rem 0 0;">Entre Amis</h3>
       <p>La question de la semaine, le mur des réussites, la carte du monde, et des podcasts pour s'entraîner.</p>
       <a class="btn secondary" href="pages/amis.html">Découvrir →</a>
     </div>
     <div class="card">
-      <span class="icon">📔</span>
+      <span class="icon icon-ligne" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
       <h3 style="margin:.5rem 0 0;">Mon Carnet</h3>
       <p>Consigne tes réflexions et notes personnelles, semaine après semaine.</p>
       <a class="btn secondary" href="pages/carnet.html">Découvrir →</a>
