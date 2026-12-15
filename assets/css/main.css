@@ -118,3 +118,51 @@ footer#club-footer{
 .sitio-barra nav a:hover { color: #86673a; background: #fff; border-color: #a5824a; transform: translateY(-1px); }
 .sitio-barra nav a.club-actual { color: #fff; background: linear-gradient(90deg, #2b4535, #0d7f57); border-color: transparent; }
 @media (max-width: 720px) { .sitio-barra { justify-content: center; } .sitio-barra nav a { font-size: 0.74rem; padding: 0.42rem 0.7rem; } }
+
+/* ── Menú discreto en móvil (assets/js/nav.js → menuDiscret) ──
+   Escritorio: el botón y la copia del menú del sitio no se ven, y el
+   panel se « disuelve » (display: contents) para que la barra quede igual.
+   Móvil: una sola línea delgada con la marca y el botón « Menu »; el panel
+   se abre debajo y la barra se esconde al bajar y vuelve al subir. */
+.topbar-menu { display: contents; }
+.topbar-toggle, .topbar-sitio { display: none; }
+#topbar { transition: transform .32s ease, box-shadow .32s ease; }
+
+@media (max-width: 768px) {
+  .sitio-barra { display: none; }
+  #topbar { box-shadow: 0 2px 14px rgba(13,59,46,0.07); }
+  #topbar.topbar-cache { transform: translateY(-100%); box-shadow: none; }
+  #topbar.topbar-ouvert { box-shadow: 0 14px 34px rgba(13,59,46,0.16); }
+  .topbar-inner { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .45rem 1rem; }
+  .brand { flex: 1; font-size: 1.15rem; }
+  .topbar-toggle {
+    display: inline-flex; align-items: center; gap: .5rem; min-height: 2.75rem; padding: 0 .95rem;
+    border: 1px solid var(--border); border-radius: 999px; background: rgba(255,255,255,0.6); color: var(--em1);
+    font-family: 'Space Mono', monospace; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase;
+  }
+  .topbar-toggle-icone { display: inline-grid; gap: 3px; width: 15px; }
+  .topbar-toggle-icone span { display: block; height: 1.5px; background: currentColor; border-radius: 2px; transition: transform .25s ease, opacity .25s ease; }
+  .topbar-toggle[aria-expanded="true"] { background: var(--em1); color: #fff; border-color: var(--em1); }
+  .topbar-toggle[aria-expanded="true"] .topbar-toggle-icone span:nth-child(1) { transform: translateY(4.5px) rotate(45deg); }
+  .topbar-toggle[aria-expanded="true"] .topbar-toggle-icone span:nth-child(2) { opacity: 0; }
+  .topbar-toggle[aria-expanded="true"] .topbar-toggle-icone span:nth-child(3) { transform: translateY(-4.5px) rotate(-45deg); }
+  .topbar-menu { display: none; flex: 1 1 100%; }
+  .topbar-menu.ouvert {
+    display: flex; flex-direction: column; gap: .8rem;
+    max-height: calc(100vh - 4.5rem); max-height: calc(100dvh - 4.5rem); overflow-y: auto; overscroll-behavior: contain;
+    padding: .55rem 0 .9rem; border-top: 1px solid var(--border);
+  }
+  .topbar-menu #tabs { order: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: .45rem; }
+  .topbar-menu #tabs a { justify-content: center; text-align: center; min-height: 2.75rem; padding: .55rem .5rem; font-size: .92rem; border-color: var(--border); }
+  .topbar-sitio { display: block; padding-top: .7rem; border-top: 1px dashed var(--border); }
+  .topbar-sitio-titulo { font-family: 'Cormorant Garamond', serif; font-weight: 600; font-size: 1.05rem; color: var(--em1); margin: 0 0 .5rem; }
+  .topbar-sitio-titulo em { font-style: normal; color: var(--gold); }
+  .topbar-sitio-enlaces { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .topbar-sitio-enlaces a {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: .7rem; letter-spacing: .05em; text-transform: uppercase;
+    padding: .5rem .75rem; border-radius: 999px; color: #1a2e24; background: rgba(255,255,255,0.72); border: 1px solid rgba(165,130,74,0.34);
+  }
+  .topbar-sitio-enlaces a.club-actual { color: #fff; background: linear-gradient(90deg, #2b4535, #0d7f57); border-color: transparent; }
+}
+@media (max-width: 380px) { .topbar-menu #tabs { grid-template-columns: 1fr; } .topbar-toggle-texte { display: none; } }
+@media (prefers-reduced-motion: reduce) { #topbar, .topbar-toggle-icone span { transition: none; } }
