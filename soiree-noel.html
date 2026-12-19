@@ -3,227 +3,605 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Soirée de Noël · Vendredi entre Amis</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<title>Soirée de Noël · Vendredi entre amis</title>
+<meta name="description" content="Vendredi entre amis : une soirée de Noël en français. Vidéo, quiz, les noms de celui qui apporte les cadeaux et le Secrétariat du Père Noël.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
   :root {
-    --vert: #0b3327;
-    --vert2: #072018;
-    --rouge: #8c2f39;
-    --or: #e8c87a;
-    --or-doux: #c5a059;
+    --em-hondo: #0b3327;
+    --vert2: #061c15;
+    --rouge: #9b2d3a;
+    --gold: #c5a059;
+    --gold-claro: #e8c87a;
+    --line: rgba(197,160,89,0.28);
+    --muted: #a9bfb3;
+    --ok: #7fd1a0;
+    --ko: #f08a8a;
   }
   * { box-sizing: border-box; }
   html, body {
     margin: 0; padding: 0; height: 100%;
-    background: radial-gradient(circle at 50% 15%, var(--vert) 0%, var(--vert2) 65%, #020c08 100%);
-    color: #fdf8ee;
-    font-family: 'Cormorant Garamond', serif;
-    overflow: hidden;
+    background: radial-gradient(circle at 50% 12%, #0f3d2f 0%, var(--em-hondo) 35%, var(--vert2) 75%, #020c08 100%);
+    color: #fdf8ee; font-family: 'Cormorant Garamond', serif; overflow: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    background:
+      radial-gradient(ellipse at 15% 100%, rgba(155,45,58,0.18), transparent 55%),
+      radial-gradient(ellipse at 85% 0%, rgba(232,200,122,0.10), transparent 50%);
   }
   #flocons { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
-  .flocon {
-    position: absolute; top: -2vh; color: rgba(255,255,255,0.75);
-    font-size: 1.2rem; animation: tomber linear infinite;
-  }
-  @keyframes tomber {
-    to { transform: translateY(105vh) translateX(var(--derive, 0px)); }
-  }
+  .flocon { position: absolute; top: -3vh; color: rgba(255,255,255,0.7); animation: tomber linear infinite; }
+  @keyframes tomber { to { transform: translateY(106vh) translateX(var(--derive, 0px)) rotate(200deg); } }
 
-  #deck { position: relative; z-index: 2; height: 100vh; width: 100vw; }
+  #guirlande { position: fixed; top: 0; left: 0; right: 0; height: 18px; z-index: 3; display: flex; justify-content: space-around; pointer-events: none; }
+  #guirlande span { width: 9px; height: 9px; border-radius: 50%; margin-top: 6px; animation: briller 2.4s ease-in-out infinite; }
+  #guirlande span:nth-child(3n) { background: var(--gold-claro); box-shadow: 0 0 10px var(--gold-claro); }
+  #guirlande span:nth-child(3n+1) { background: #e05a68; box-shadow: 0 0 10px #e05a68; animation-delay: .8s; }
+  #guirlande span:nth-child(3n+2) { background: #8fe0b0; box-shadow: 0 0 10px #8fe0b0; animation-delay: 1.6s; }
+  @keyframes briller { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+
+  #deck { position: relative; z-index: 2; height: 100vh; height: 100dvh; width: 100vw; }
   .slide {
-    position: absolute; inset: 0; display: none;
-    flex-direction: column; align-items: center; justify-content: center;
-    padding: 3vh 6vw; text-align: center;
+    position: absolute; inset: 0; display: none; flex-direction: column; align-items: center;
+    justify-content: safe center; padding: 9vh 6vw 13vh; text-align: center; overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
-  .slide.active { display: flex; }
+  .slide.active { display: flex; animation: apparaitre .5s ease; }
+  @keyframes apparaitre { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
-  .eyebrow {
-    font-family: 'Syne', sans-serif; font-size: clamp(0.8rem, 1.3vw, 1rem);
-    letter-spacing: 0.25em; text-transform: uppercase; color: var(--or);
-    margin-bottom: 1.2rem;
-  }
-  h1 { font-size: clamp(2.2rem, 6vw, 4.2rem); margin: 0 0 1rem; font-weight: 600; color: #fff; }
-  h2 { font-size: clamp(1.8rem, 4.5vw, 3rem); margin: 0 0 1.3rem; font-weight: 600; color: #fff; }
-  .lead { font-size: clamp(1.15rem, 2.3vw, 1.6rem); line-height: 1.7; color: rgba(255,255,255,0.92); max-width: 70ch; margin: 0 auto; }
-  .citation {
-    font-style: italic; font-size: clamp(1.3rem, 3vw, 2rem); color: var(--or);
-    background: rgba(0,0,0,0.25); border-left: 4px solid var(--or-doux);
-    padding: 1.2rem 1.8rem; margin: 1.6rem auto 0; max-width: 60ch; text-align: left;
+  .eyebrow { font-family: 'Syne', sans-serif; font-size: clamp(.72rem, 1.2vw, .95rem); letter-spacing: .25em; text-transform: uppercase; color: var(--gold-claro); margin-bottom: 1rem; }
+  .temps { display: inline-block; font-family: 'Syne', sans-serif; font-size: .78rem; letter-spacing: .08em; color: var(--em-hondo); background: var(--gold-claro); border-radius: 50px; padding: .25rem .8rem; margin-bottom: .9rem; font-weight: 700; }
+  h1 { font-size: clamp(2.4rem, 6.5vw, 4.8rem); margin: 0 0 1rem; font-weight: 600; color: #fff; line-height: 1.05; }
+  h1 em { color: var(--gold-claro); font-style: italic; font-weight: 400; }
+  h2 { font-size: clamp(1.8rem, 4.4vw, 3.1rem); margin: 0 0 1.2rem; font-weight: 600; color: #fff; line-height: 1.12; }
+  h3 { font-family: 'Syne', sans-serif; font-size: clamp(1rem, 1.6vw, 1.15rem); color: var(--gold-claro); margin: 0 0 .6rem; letter-spacing: .02em; }
+  .lead { font-size: clamp(1.15rem, 2.2vw, 1.55rem); line-height: 1.65; color: rgba(255,255,255,.93); max-width: 68ch; margin: 0 auto; }
+  .citation { font-style: italic; font-size: clamp(1.25rem, 2.8vw, 1.9rem); color: var(--gold-claro); background: rgba(0,0,0,.25); border-left: 4px solid var(--gold); padding: 1rem 1.6rem; margin: 1.4rem auto 0; max-width: 58ch; text-align: left; border-radius: 0 12px 12px 0; }
+  .carte { background: rgba(255,255,255,.055); border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.1rem, 2.6vw, 2rem); text-align: left; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  .carte p, .carte li { font-size: clamp(1.05rem, 1.8vw, 1.25rem); line-height: 1.6; margin: 0; }
+  .grille { display: grid; gap: 1.1rem; width: 100%; max-width: 68rem; margin-top: 1.2rem; }
+  .g2 { grid-template-columns: repeat(2, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 820px) { .g2, .g3 { grid-template-columns: 1fr; } }
+  .ornement { font-size: 1.6rem; color: var(--gold); letter-spacing: .6em; margin: .4rem 0 1rem; }
+  .badge { display: inline-flex; align-items: center; gap: .45rem; font-family: 'Syne', sans-serif; font-size: .85rem; border: 1px solid var(--line); border-radius: 50px; padding: .4rem .9rem; color: var(--gold-claro); margin: .25rem; }
+  .programme { list-style: none; padding: 0; margin: 1rem auto 0; max-width: 40rem; text-align: left; width: 100%; }
+  .programme li { display: flex; gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--line); font-size: clamp(1.05rem, 1.9vw, 1.3rem); }
+  .programme b { font-family: 'Syne', sans-serif; color: var(--gold-claro); min-width: 4.2rem; font-size: .9em; }
+
+  .note { display: none; margin-top: 1.4rem; font-size: clamp(.95rem, 1.5vw, 1.08rem); color: rgba(255,255,255,.8); background: rgba(0,0,0,.4); border: 1px dashed var(--gold); border-radius: 10px; padding: .9rem 1.3rem; max-width: 64ch; text-align: left; }
+  .note strong { color: var(--gold-claro); }
+  body.notes .note { display: block; }
+
+  .cadre-video { width: min(82vw, 880px); aspect-ratio: 16/9; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(0,0,0,.45); margin-top: 1rem; background: #000; flex: none; }
+  .cadre-video iframe { width: 100%; height: 100%; border: 0; }
+  .btn { font-family: 'Syne', sans-serif; font-weight: 700; font-size: .95rem; background: var(--gold); color: var(--em-hondo); border: 0; border-radius: 50px; padding: .75rem 1.4rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: .5rem; min-height: 2.8rem; transition: transform .15s, background .15s; }
+  .btn:hover { transform: translateY(-2px); background: var(--gold-claro); }
+  .btn.ghost { background: transparent; color: var(--gold-claro); border: 1px solid var(--gold); }
+  .actions { display: flex; gap: .7rem; flex-wrap: wrap; justify-content: center; margin-top: 1.1rem; }
+
+  .tableau { width: 100%; max-width: 68rem; border-collapse: separate; border-spacing: 0; margin-top: 1rem; font-size: clamp(.98rem, 1.6vw, 1.18rem); text-align: left; background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .tableau th { font-family: 'Syne', sans-serif; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--em-hondo); background: var(--gold-claro); padding: .7rem .9rem; }
+  .tableau td { padding: .75rem .9rem; border-top: 1px solid var(--line); vertical-align: top; line-height: 1.45; }
+  .tableau td:nth-child(2) { color: var(--gold-claro); font-weight: 600; font-size: 1.08em; }
+  .tableau small { color: var(--muted); }
+  @media (max-width: 760px) {
+    .tableau thead { display: none; }
+    .tableau, .tableau tbody, .tableau tr, .tableau td { display: block; width: 100%; }
+    .tableau tr { border-top: 1px solid var(--line); padding: .5rem 0; }
+    .tableau td { border: 0; padding: .3rem .9rem; }
+    .tableau td::before { content: attr(data-l); display: block; font-family: 'Syne', sans-serif; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
   }
 
-  .carte {
-    background: rgba(255,255,255,0.06); border: 1px solid rgba(232,200,122,0.35);
-    border-radius: 16px; padding: clamp(1.4rem, 3vw, 2.4rem); max-width: 50rem; width: 100%;
-  }
-  .grille-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; max-width: 60rem; width: 100%; }
-  @media (max-width: 800px) { .grille-2 { grid-template-columns: 1fr; } }
+  .quiz { width: 100%; max-width: 50rem; }
+  .q-tete { display: flex; justify-content: space-between; align-items: center; font-family: 'Syne', sans-serif; font-size: .85rem; color: var(--muted); margin-bottom: .6rem; }
+  .q-barre { height: 6px; background: rgba(255,255,255,.1); border-radius: 6px; overflow: hidden; margin-bottom: 1.1rem; }
+  .q-barre span { display: block; height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-claro)); transition: width .4s; }
+  .q-question { font-size: clamp(1.4rem, 3vw, 2.1rem); color: #fff; margin: 0 0 1.1rem; line-height: 1.25; }
+  .q-options { display: grid; gap: .7rem; }
+  .q-opt { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.15rem, 2.1vw, 1.45rem); text-align: left; color: #fff; background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 14px; padding: .85rem 1.1rem; cursor: pointer; transition: background .15s, border-color .15s, transform .1s; display: flex; gap: .8rem; align-items: center; }
+  .q-opt:hover:not(:disabled) { background: rgba(232,200,122,.12); border-color: var(--gold); transform: translateX(3px); }
+  .q-opt .lettre { font-family: 'Syne', sans-serif; font-weight: 700; width: 2rem; height: 2rem; border-radius: 50%; display: inline-grid; place-items: center; background: rgba(232,200,122,.15); color: var(--gold-claro); flex: none; font-size: .9rem; }
+  .q-opt.bonne { background: rgba(127,209,160,.18); border-color: var(--ok); }
+  .q-opt.mauvaise { background: rgba(240,138,138,.16); border-color: var(--ko); }
+  .q-opt:disabled { cursor: default; }
+  .q-expli { margin-top: 1rem; font-size: clamp(1.05rem, 1.8vw, 1.25rem); line-height: 1.55; color: rgba(255,255,255,.92); background: rgba(0,0,0,.28); border-radius: 12px; padding: .9rem 1.1rem; display: none; text-align: left; }
+  .q-expli.visible { display: block; animation: apparaitre .35s ease; }
+  .q-nav { display: flex; justify-content: space-between; gap: .6rem; margin-top: 1rem; flex-wrap: wrap; }
+  .q-fin { text-align: center; }
+  .q-fin .score { font-size: clamp(3rem, 8vw, 5rem); color: var(--gold-claro); font-weight: 700; }
 
-  .note-facilitateur {
-    margin-top: 1.8rem; font-size: clamp(0.95rem, 1.6vw, 1.1rem);
-    color: rgba(255,255,255,0.75); background: rgba(0,0,0,0.3);
-    border: 1px dashed var(--or-doux); border-radius: 10px; padding: 1rem 1.4rem;
-    max-width: 60ch; text-align: left;
-  }
-  .note-facilitateur strong { color: var(--or); }
+  .points { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: .6rem; }
+  .joueur { display: flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 50px; padding: .35rem .45rem .35rem .9rem; }
+  .joueur input { width: 6.5rem; background: transparent; border: 0; color: #fff; font-family: 'Syne', sans-serif; font-size: .9rem; }
+  .joueur input:focus { outline: 1px solid var(--gold); border-radius: 6px; }
+  .joueur .val { font-family: 'Syne', sans-serif; font-weight: 800; color: var(--gold-claro); min-width: 1.6rem; text-align: center; font-size: 1.05rem; }
+  .joueur button { width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid var(--gold); background: transparent; color: var(--gold-claro); cursor: pointer; font-weight: 700; }
+  .joueur button:hover { background: var(--gold); color: var(--em-hondo); }
 
-  iframe.video { width: min(80vw, 900px); aspect-ratio: 16/9; border: 0; border-radius: 14px; margin-top: 1.5rem; }
+  .minuteur { display: inline-flex; align-items: center; gap: .9rem; background: rgba(0,0,0,.3); border: 1px solid var(--gold); border-radius: 60px; padding: .5rem .6rem .5rem 1.3rem; margin-top: 1.2rem; }
+  .minuteur .affichage { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.6rem, 3.4vw, 2.3rem); color: var(--gold-claro); min-width: 5.4rem; font-variant-numeric: tabular-nums; }
+  .minuteur.fini .affichage { color: #ff9aa5; animation: briller 1s infinite; }
+  .minuteur button { width: 2.7rem; height: 2.7rem; border-radius: 50%; border: 0; background: var(--gold); color: var(--em-hondo); cursor: pointer; font-size: 1rem; }
 
-  /* Navigation */
-  #nav {
-    position: fixed; bottom: 2.5vh; left: 0; right: 0; z-index: 3;
-    display: flex; align-items: center; justify-content: center; gap: 1.5rem;
-  }
-  .btn-nav {
-    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem;
-    background: var(--or-doux); color: #0b3327; border: none; border-radius: 50px;
-    padding: 0.9rem 1.8rem; cursor: pointer; min-height: 3.2rem; min-width: 3.2rem;
-    transition: transform .15s ease;
-  }
-  .btn-nav:hover { transform: scale(1.05); }
-  .btn-nav:disabled { opacity: 0.35; cursor: default; transform: none; }
-  #points { display: flex; gap: 0.5rem; }
-  .point { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: rgba(255,255,255,0.3); }
-  .point.actif { background: var(--or); }
+  .lettre-papier { background: #fbf4e4; color: #2b2a26; border-radius: 6px; padding: clamp(1.2rem, 3vw, 2.2rem) clamp(1.2rem, 3.4vw, 2.6rem); max-width: 40rem; width: 100%; text-align: left; font-family: 'Cormorant Garamond', serif; font-size: clamp(1.15rem, 2.2vw, 1.5rem); line-height: 1.7; box-shadow: 0 20px 50px rgba(0,0,0,.5); position: relative; transform: rotate(-.6deg); }
+  .lettre-papier::after { content: "❄"; position: absolute; top: .6rem; right: 1rem; color: var(--rouge); font-size: 1.4rem; }
+  .lettre-papier p { margin: 0; }
+  .lettre-papier .err { cursor: pointer; border-radius: 4px; transition: background .2s; border-bottom: 1px dotted rgba(155,45,58,.0); }
+  .lettre-papier .err:hover { background: rgba(232,200,122,.25); }
+  .lettre-papier .err.revele { background: rgba(155,45,58,.12); text-decoration: line-through; text-decoration-color: var(--rouge); }
+  .lettre-papier .corr { display: none; color: #1d6b43; font-weight: 700; font-style: italic; margin-left: .3rem; }
+  .lettre-papier .err.revele + .corr { display: inline; }
+  .signature { text-align: right; font-style: italic; }
 
-  #compteur {
-    position: fixed; top: 2.5vh; right: 3vw; z-index: 3;
-    font-family: 'Syne', sans-serif; font-size: 0.95rem; color: rgba(255,255,255,0.6);
-  }
-  #retour {
-    position: fixed; top: 2.5vh; left: 3vw; z-index: 3;
-    color: rgba(255,255,255,0.6); text-decoration: none; font-family: 'Syne', sans-serif; font-size: 0.95rem;
-  }
-  #retour:hover { color: var(--or); }
+  .liste-erreurs { list-style: none; padding: 0; }
+  .liste-erreurs li { display: grid; grid-template-columns: auto 1fr; gap: .8rem; align-items: start; background: rgba(255,255,255,.05); border: 1px solid var(--line); border-radius: 14px; padding: .8rem 1rem; text-align: left; font-size: clamp(1.02rem, 1.7vw, 1.2rem); line-height: 1.5; }
+  .liste-erreurs .ico { font-size: 1.5rem; }
+  .barre { text-decoration: line-through; color: var(--ko); }
+  .bien { color: var(--ok); font-weight: 700; }
 
-  ul.liste-large { text-align: left; max-width: 55ch; font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.9; }
+  #nav { position: fixed; bottom: 2vh; left: 0; right: 0; z-index: 4; display: flex; align-items: center; justify-content: center; gap: 1rem; pointer-events: none; }
+  #nav > * { pointer-events: auto; }
+  .btn-nav { background: var(--gold); color: var(--em-hondo); border: none; border-radius: 50px; cursor: pointer; width: 3.2rem; height: 3.2rem; font-size: 1.1rem; box-shadow: 0 6px 18px rgba(0,0,0,.35); transition: transform .15s; }
+  .btn-nav:hover { transform: scale(1.06); }
+  .btn-nav:disabled { opacity: .3; cursor: default; transform: none; }
+  #points-nav { display: flex; gap: .45rem; flex-wrap: wrap; max-width: 55vw; justify-content: center; }
+  .pt { width: .6rem; height: .6rem; border-radius: 50%; background: rgba(255,255,255,.28); border: 0; padding: 0; cursor: pointer; }
+  .pt.actif { background: var(--gold-claro); transform: scale(1.3); }
+  #haut { position: fixed; top: 2.4vh; left: 3vw; right: 3vw; z-index: 4; display: flex; justify-content: space-between; align-items: center; gap: .6rem; font-family: 'Syne', sans-serif; font-size: .85rem; pointer-events: none; }
+  #haut > * { pointer-events: auto; }
+  #haut a, #haut button { color: rgba(255,255,255,.78); text-decoration: none; background: rgba(0,0,0,.3); border: 1px solid var(--line); border-radius: 50px; padding: .45rem .9rem; font-family: 'Syne', sans-serif; font-size: .8rem; cursor: pointer; }
+  #haut a:hover, #haut button:hover { color: var(--gold-claro); border-color: var(--gold); }
+  #outils { display: flex; gap: .5rem; align-items: center; }
+  #compteur { color: rgba(255,255,255,.6); }
+  #musique.on { color: var(--em-hondo); background: var(--gold-claro); border-color: var(--gold-claro); }
+  @media (max-width: 600px) {
+    #haut a span.txt, #btnNotes span { display: none; }
+    .slide { padding: 10vh 5vw 14vh; }
+  }
 </style>
 </head>
 <body>
+<div id="guirlande" aria-hidden="true"></div>
+<div id="flocons" aria-hidden="true"></div>
 
-<div id="flocons"></div>
-<a id="retour" href="mur.html"><i class="fa-solid fa-arrow-left"></i> Retour au site</a>
-<div id="compteur"></div>
+<div id="haut">
+  <a href="index.html"><i class="fa-solid fa-arrow-left"></i> <span class="txt">Vendredi entre amis</span></a>
+  <div id="outils">
+    <button id="musique" type="button" aria-pressed="false" title="Musique de fond : Douce nuit (mélodie de 1818), touche M"><i class="fa-solid fa-music"></i> <span id="musiqueTxt">Musique</span></button>
+    <button id="btnNotes" type="button" title="Notes de l'animateur (touche N)"><i class="fa-solid fa-feather"></i> <span>Notes</span></button>
+    <span id="compteur"></span>
+  </div>
+</div>
 
 <div id="deck">
 
-  <!-- Slide 1 : Titre -->
-  <section class="slide active">
-    <span class="eyebrow">Vendredi entre Amis</span>
-    <h1>🎄 Joyeuse Soirée de Noël 🎄</h1>
-    <p class="lead">Ce soir, on se retrouve pour célébrer, parler, rire et partager — comme toujours, en français, entre amis.</p>
+  <section class="slide active" data-titre="Accueil">
+    <span class="eyebrow">Vendredi entre amis · Soirée de Noël</span>
+    <div class="ornement">✦ ✦ ✦</div>
+    <h1>Qui apporte <em>les cadeaux</em><br>chez vous ?</h1>
+    <p class="lead">Une heure pour voyager de Myre au pôle Nord, en passant par la Belgique, l'Alsace, le Québec et nos propres souvenirs d'enfance. En français, entre amis.</p>
+    <div class="actions" style="margin-top:1.6rem;">
+      <span class="badge"><i class="fa-solid fa-film"></i> Vidéo</span>
+      <span class="badge"><i class="fa-solid fa-circle-question"></i> Quiz</span>
+      <span class="badge"><i class="fa-solid fa-envelope-open-text"></i> Lettres</span>
+      <span class="badge"><i class="fa-solid fa-comments"></i> Conversation</span>
+    </div>
+    <div class="note"><strong>Note pour Miguel :</strong> touche N pour afficher ou cacher ces notes, flèches ou boutons pour avancer. La musique se lance avec le bouton « Musique » (ou la touche M) et se coupe toute seule pendant la vidéo.</div>
   </section>
 
-  <!-- Slide 2 : Accueil -->
-  <section class="slide">
+  <section class="slide" data-titre="Bienvenue">
+    <span class="temps">0 à 5 min</span>
     <span class="eyebrow">Pour commencer</span>
-    <h2>Bienvenue à tous ! 👋</h2>
-    <p class="citation">« Comment allez-vous, en ce vendredi de fêtes ? »</p>
-    <p class="lead">Chacun partage en une ou deux phrases : comment se passe votre semaine, et qu'est-ce qui vous met déjà dans l'esprit de Noël ?</p>
-    <div class="note-facilitateur"><strong>Note pour Miguel :</strong> tour de table libre, sans ordre imposé — laissez le silence s'il le faut, quelqu'un prendra la parole.</div>
+    <h2>Bonsoir à tous ! 🎄</h2>
+    <p class="citation">« En un mot, qu'est-ce que Noël évoque pour vous ? »</p>
+    <ul class="programme">
+      <li><b>5 min</b> Une vidéo : d'où vient le Père Noël ?</li>
+      <li><b>7 min</b> Petit quiz sur la vidéo</li>
+      <li><b>8 min</b> Père Noël, saint Nicolas, petit Jésus : qui apporte quoi ?</li>
+      <li><b>6 min</b> Les erreurs les plus drôles dans une lettre au Père Noël</li>
+      <li><b>17 min</b> Atelier : le Secrétariat du Père Noël</li>
+      <li><b>7 min</b> Le grand quiz express de Noël</li>
+    </ul>
+    <div class="note"><strong>Note pour Miguel :</strong> un mot chacun, très rapide. Si un mot sort en espagnol, on le traduit ensemble : c'est déjà du vocabulaire pour la soirée.</div>
   </section>
 
-  <!-- Slide 3 : Rappel semaine dernière -->
-  <section class="slide">
-    <span class="eyebrow">On se souvient</span>
-    <h2>La semaine dernière : la lettre au Père Noël 🎅✉️</h2>
-    <p class="lead">Je vous avais proposé d'écrire une lettre — au Père Noël, à l'Enfant Jésus, ou tout simplement une lettre de Noël.</p>
-    <div class="carte" style="margin-top:1.5rem;">
-      <p class="lead" style="margin:0;">Qui l'a écrite ? Qui veut nous en partager un extrait, une phrase, ou juste l'idée principale ? Et pour celles et ceux qui ne l'ont pas encore fait — pas de souci, on a toute la soirée pour s'inspirer !</p>
+  <section class="slide" data-titre="Avant la vidéo">
+    <span class="temps">5 à 7 min</span>
+    <span class="eyebrow">Avant de regarder</span>
+    <h2>Pendant la vidéo, cherchez…</h2>
+    <div class="grille g3">
+      <div class="carte"><h3><i class="fa-solid fa-earth-europe"></i> Le voyage</h3><p>Dans quel pays commence l'histoire ? Par quels pays passe la légende ?</p></div>
+      <div class="carte"><h3><i class="fa-solid fa-signature"></i> Les noms</h3><p>Combien de noms différents entendez-vous pour le même personnage ?</p></div>
+      <div class="carte"><h3><i class="fa-solid fa-shirt"></i> Le costume</h3><p>Est-ce que Coca-Cola a vraiment inventé le costume rouge et blanc ?</p></div>
     </div>
-    <div class="note-facilitateur"><strong>Note pour Miguel :</strong> invitez 2-3 personnes à partager spontanément ; valorisez autant ceux qui l'ont écrite que ceux qui n'ont pas eu le temps.</div>
+    <p class="lead" style="margin-top:1.4rem; font-size:1.15rem; color:var(--muted);">Mots utiles : <em>un évêque</em> (obispo) · <em>un bienfaiteur</em> (benefactor) · <em>le patron des enfants</em> (santo patrono de los niños) · <em>une légende</em></p>
   </section>
 
-  <!-- Slide 4 : Vidéo culture -->
-  <section class="slide">
-    <span class="eyebrow">Culture & Noël</span>
-    <h2>Un petit voyage en images 🎬</h2>
-    <p class="lead">Vocabulaire et traditions de Noël en France — regardons ensemble, puis on en discute : qu'est-ce qui vous surprend ? Qu'est-ce qui ressemble à vos traditions à vous ?</p>
-    <iframe class="video" src="https://www.youtube.com/embed/78CIu0CizzM" title="Fêtes de Noël en France" allowfullscreen loading="lazy"></iframe>
-    <div class="note-facilitateur"><strong>Note pour Miguel :</strong> prévisualisez la vidéo avant la séance (durée/ton non vérifiés en détail) — coupez le son de votre côté et activez celui de la plateforme de visio au moment de la projeter.</div>
-  </section>
-
-  <!-- Slide 5 : Jeu / dynamique -->
-  <section class="slide">
-    <span class="eyebrow">À vous de jouer</span>
-    <h2>Dynamique de groupe 🎭</h2>
-    <div class="grille-2">
-      <div class="carte">
-        <h3 style="color:var(--or); margin-top:0;"><i class="fa-solid fa-masks-theater"></i> Jeu 1 — Mime de Noël</h3>
-        <p style="font-size:1.05rem; line-height:1.7; text-align:left;">Une personne mime un mot ou une expression de Noël (le sapin, déballer un cadeau, le réveillon, patiner...) sans parler — les autres devinent en français. Chacun son tour.</p>
-      </div>
-      <div class="carte">
-        <h3 style="color:var(--or); margin-top:0;"><i class="fa-solid fa-store"></i> Jeu 2 — Au marché de Noël</h3>
-        <p style="font-size:1.05rem; line-height:1.7; text-align:left;">En binômes (salles séparées si possible) : l'un vend, l'autre achète un cadeau au marché de Noël. Négociez, décrivez l'objet, marchandez — puis on rejoue une scène devant tout le monde.</p>
-      </div>
+  <section class="slide" data-titre="Vidéo" data-video="1">
+    <span class="temps">7 à 12 min</span>
+    <span class="eyebrow">Culture · Le Monde</span>
+    <h2>D'où vient le Père Noël ?</h2>
+    <div class="cadre-video">
+      <iframe id="video" data-src="https://www.youtube-nocookie.com/embed/et6zDn6Odr0?rel=0" title="D'où vient le Père Noël ? (Le Monde, 4 min 36)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
     </div>
-    <div class="note-facilitateur"><strong>Note pour Miguel :</strong> choisissez le jeu selon l'énergie du groupe ce soir — le Mime demande moins de préparation, le Marché encourage plus de phrases complètes (idéal B2).</div>
+    <div class="actions">
+      <a class="btn ghost" href="https://www.youtube.com/watch?v=et6zDn6Odr0" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> Ouvrir sur YouTube</a>
+    </div>
+    <div class="note"><strong>Note pour Miguel :</strong> 4 min 36. Dans Teams, partagez l'écran en cochant « Inclure le son de l'ordinateur ». Si la vidéo ne s'affiche pas ici, le bouton l'ouvre directement sur YouTube.</div>
   </section>
 
-  <!-- Slide 6 : Clôture -->
-  <section class="slide">
+  <section class="slide" data-titre="Quiz vidéo">
+    <span class="temps">12 à 19 min</span>
+    <span class="eyebrow">Avez-vous bien compris ?</span>
+    <h2 style="margin-bottom:.8rem;">Le quiz de la vidéo</h2>
+    <div class="quiz" id="quizVideo"></div>
+    <div class="note"><strong>Note pour Miguel :</strong> chacun répond à voix haute avant de cliquer. Après chaque réponse, une relance : « Et chez vous ? ».</div>
+  </section>
+
+  <section class="slide" data-titre="Les noms">
+    <span class="temps">19 à 27 min</span>
+    <span class="eyebrow">Un personnage, plusieurs noms</span>
+    <h2>Qui apporte les cadeaux ?</h2>
+    <table class="tableau">
+      <thead><tr><th>En espagnol</th><th>En français</th><th>Où ?</th><th>Quand ?</th></tr></thead>
+      <tbody>
+        <tr><td data-l="En espagnol">Papá Noel, Santa Claus</td><td data-l="En français">le Père Noël <small>(familier : Papa Noël)</small></td><td data-l="Où ?">France, Belgique, Suisse, Québec, Afrique francophone</td><td data-l="Quand ?">la nuit du 24 au 25 décembre</td></tr>
+        <tr><td data-l="En espagnol">San Nicolás</td><td data-l="En français">saint Nicolas <small>(la fête : la Saint-Nicolas)</small></td><td data-l="Où ?">Nord et Est de la France, Belgique, Luxembourg, Suisse</td><td data-l="Quand ?">le 6 décembre, avec le Père Fouettard</td></tr>
+        <tr><td data-l="En espagnol">el Niño Dios, el Niño Jesús</td><td data-l="En français">le petit Jésus, l'Enfant Jésus <small>(en Alsace : le Christkindel)</small></td><td data-l="Où ?">tradition catholique, encore vivante en Alsace</td><td data-l="Quand ?">le soir du 24 décembre</td></tr>
+        <tr><td data-l="En espagnol">los Reyes Magos</td><td data-l="En français">les Rois mages</td><td data-l="Où ?">en France, pas de cadeaux, mais la galette des rois… et sa fève !</td><td data-l="Quand ?">l'Épiphanie, début janvier</td></tr>
+      </tbody>
+    </table>
+    <div class="grille g2">
+      <div class="carte"><h3><i class="fa-solid fa-spell-check"></i> Le petit détail qui change tout</h3><p><b>saint Nicolas</b> : la personne (« saint » en minuscule).<br><b>la Saint-Nicolas</b> : la fête (majuscule et trait d'union).<br>On dit plutôt <b>le petit Jésus</b> que « bébé Jésus ».</p></div>
+      <div class="carte"><h3><i class="fa-solid fa-comments"></i> À vous !</h3><p>Chez vous, enfant, qui apportait les cadeaux ? Vous les ouvriez le 24 au soir ou le 25 au matin ? Et quand avez-vous découvert « le secret » ? 🤫</p></div>
+    </div>
+    <div class="note"><strong>Note pour Miguel :</strong> laissez chacun raconter son pays. Notez les mots nouveaux dans le chat. Transition : « Et vous, cette semaine, vous avez écrit une lettre… »</div>
+  </section>
+
+  <section class="slide" data-titre="Erreurs fréquentes">
+    <span class="temps">27 à 33 min</span>
+    <span class="eyebrow">Merci pour vos belles lettres ✉️</span>
+    <h2>Les erreurs que le Père Noël voit tous les ans</h2>
+    <ul class="liste-erreurs grille g2">
+      <li><span class="ico">🎅</span><span><span class="barre">Je veux un vélo.</span> → <span class="bien">Je voudrais / J'aimerais un vélo.</span><br>Le Père Noël est très sensible à la politesse.</span></li>
+      <li><span class="ico">😇</span><span><span class="barre">Je me bien porté.</span> → <span class="bien">J'ai été sage. Je me suis bien comporté(e).</span><br>Le mot magique de Noël : <b>sage</b>.</span></li>
+      <li><span class="ico">✍️</span><span><span class="barre">Cher Père Noël :</span> → <span class="bien">Cher Père Noël,</span><br>En français, une virgule après « Cher… ».</span></li>
+      <li><span class="ico">🍫</span><span><span class="barre">beaucoup des chocolats</span> → <span class="bien">beaucoup de chocolats</span><br>Après une quantité : <b>de</b>, sans article.</span></li>
+      <li><span class="ico">✈️</span><span><span class="barre">aller à Canada</span> → <span class="bien">aller au Canada, au Mexique, en France</span><br>Les pays ont un genre, même pour le traîneau.</span></li>
+      <li><span class="ico">🧾</span><span><span class="barre">Je voudrais payé…</span> → <span class="bien">Je voudrais payer…</span><br>Après « je voudrais » : l'infinitif.</span></li>
+      <li><span class="ico">📜</span><span><span class="barre">1) Paix 2) Partager</span> → <span class="bien">1) la paix 2) le partage</span><br>Une liste élégante garde la même forme : des noms avec leur article.</span></li>
+      <li><span class="ico">🎁</span><span><span class="barre">cette anné</span> → <span class="bien">cette année</span><br>Deux n et un e final : l'année entière, s'il vous plaît !</span></li>
+    </ul>
+    <div class="note"><strong>Note pour Miguel :</strong> rien de personnel ici, ce sont des erreurs que tout le monde fait. On rit avec le Père Noël, jamais de quelqu'un. Félicitez d'abord le courage d'avoir écrit.</div>
+  </section>
+
+  <section class="slide" data-titre="Atelier">
+    <span class="temps">33 à 43 min · travail autonome</span>
+    <span class="eyebrow">Atelier en binômes ou en groupe</span>
+    <h2>Le Secrétariat du Père Noël 📮</h2>
+    <p class="lead">En France, depuis 1962, le « Secrétariat du Père Noël » de La Poste répond aux lettres des enfants. Ce soir, c'est vous, les lutins du Secrétariat !</p>
+    <div class="grille g2">
+      <div class="carte"><h3>Étape 1 · 4 minutes</h3><p>Lisez la lettre de Gaston (diapo suivante) et trouvez <b>au moins 8 erreurs</b>. Il y en a 11 !</p></div>
+      <div class="carte"><h3>Étape 2 · 6 minutes</h3><p>Écrivez la <b>réponse du Père Noël</b> à Gaston : 4 ou 5 phrases, avec humour.</p>
+        <p style="color:var(--muted); font-size:1.02rem; margin-top:.5rem;">Cher Gaston, merci pour ta lettre… · Cette année, tu as été… · Malheureusement, je ne peux pas…, mais… · Je te conseille de… · Joyeux Noël !</p></div>
+    </div>
+    <div class="minuteur" data-secondes="600"><span class="affichage">10:00</span><button type="button" class="mt-go" aria-label="Démarrer ou mettre en pause"><i class="fa-solid fa-play"></i></button><button type="button" class="mt-reset" aria-label="Remettre à zéro"><i class="fa-solid fa-rotate-left"></i></button></div>
+    <div class="note"><strong>Note pour Miguel :</strong> avec 3 personnes (Corina, Jonathan, César), un seul groupe ; avec 4 ou plus, des binômes dans des salles de Teams. Chacun peut ouvrir ce lien sur son téléphone pour relire la lettre (diapo 9).</div>
+  </section>
+
+  <section class="slide" data-titre="Lettre de Gaston">
+    <span class="eyebrow">La lettre la plus drôle du pôle Nord</span>
+    <div class="lettre-papier" id="lettreGaston">
+      <p style="margin-bottom:.6rem;"><span class="err">Cher Saint Nicolas :</span><span class="corr">Cher saint Nicolas,</span></p>
+      <p><span class="err">Je me bien porté</span><span class="corr">J'ai été sage</span> <span class="err">cette anné</span><span class="corr">cette année</span>, promis ! <span class="err">Je veux</span><span class="corr">Je voudrais</span> trois choses :</p>
+      <p>1) Un voyage <span class="err">à Canada</span><span class="corr">au Canada</span> pour voir des élans.</p>
+      <p>2) <span class="err">Beaucoup des chocolats</span><span class="corr">Beaucoup de chocolats</span> (mais pas pour <span class="err">ma diète</span><span class="corr">mon régime</span>).</p>
+      <p>3) Je voudrais <span class="err">trouvé</span><span class="corr">trouver</span> un chat qui parle <span class="err">française</span><span class="corr">français</span>.</p>
+      <p style="margin-top:.6rem;">Et s'il te plaît, <span class="err">ne oublie pas</span><span class="corr">n'oublie pas</span> mon voisin : il voudrait un silence <span class="err">illimitée</span><span class="corr">illimité</span>.</p>
+      <p class="signature" style="margin-top:.8rem;">Merci ! Gaston, 34 ans, Marseille</p>
+    </div>
+    <div class="actions">
+      <button class="btn" type="button" id="revelerUne"><i class="fa-solid fa-wand-magic-sparkles"></i> Révéler une erreur</button>
+      <button class="btn ghost" type="button" id="revelerTout"><i class="fa-solid fa-eye"></i> Tout révéler</button>
+      <button class="btn ghost" type="button" id="cacherTout"><i class="fa-solid fa-eye-slash"></i> Cacher</button>
+    </div>
+    <div class="note"><strong>Note pour Miguel :</strong> gardez cette diapo à l'écran pendant l'atelier. À la mise en commun, cliquez sur chaque erreur trouvée (ou sur « Révéler une erreur ») pour faire apparaître la correction.</div>
+  </section>
+
+  <section class="slide" data-titre="Mise en commun">
+    <span class="temps">43 à 50 min</span>
+    <span class="eyebrow">On partage</span>
+    <h2>Le Père Noël répond à Gaston 🎅</h2>
+    <div class="grille g3">
+      <div class="carte"><h3>1 · Corrections</h3><p>Combien d'erreurs avez-vous trouvées ? Chaque groupe en propose une, à tour de rôle.</p></div>
+      <div class="carte"><h3>2 · Lecture</h3><p>Chaque groupe lit sa réponse à voix haute, avec la voix du Père Noël, bien sûr.</p></div>
+      <div class="carte"><h3>3 · Vote</h3><p>La réponse la plus drôle ? La plus tendre ? La plus diplomate avec le voisin ?</p></div>
+    </div>
+    <p class="citation">« Ho, ho, ho ! Cher Gaston… »</p>
+  </section>
+
+  <section class="slide" data-titre="Grand quiz">
+    <span class="temps">50 à 57 min</span>
+    <span class="eyebrow">Le grand quiz express</span>
+    <h2 style="margin-bottom:.4rem;">Noël en francophonie ⚡</h2>
+    <div class="points" id="tableauPoints"></div>
+    <div class="quiz" id="quizExpress" style="margin-top:1.2rem;"></div>
+    <div class="note"><strong>Note pour Miguel :</strong> le premier qui répond correctement gagne le point (boutons + et −). Les prénoms se modifient d'un clic.</div>
+  </section>
+
+  <section class="slide" data-titre="Clôture">
+    <span class="temps">57 à 60 min</span>
     <span class="eyebrow">Avant de se quitter</span>
-    <h2>Merci d'être là ✨</h2>
-    <p class="lead">Joyeuses fêtes à chacun d'entre vous. On se retrouve vendredi prochain, comme toujours — entre amis.</p>
-    <p class="citation">🎄 Joyeux Noël et à très bientôt ! 🎄</p>
+    <h2>Un vœu pour 2027 ✨</h2>
+    <p class="citation">« Pour 2027, je souhaite… »</p>
+    <p class="lead" style="margin-top:1.3rem;">Merci pour vos lettres, vos rires et votre français. Joyeux Noël et de très belles fêtes à chacun d'entre vous !</p>
+    <div class="ornement" style="margin-top:1.2rem;">🎄 ✦ 🎁 ✦ ⭐</div>
+    <p style="font-family:'Syne'; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-claro); font-size:.85rem;">Vendredi entre amis · Ici, tout le monde apprend</p>
   </section>
 
 </div>
 
 <div id="nav">
-  <button id="btnPrev" class="btn-nav" aria-label="Précédent"><i class="fa-solid fa-chevron-left"></i></button>
-  <div id="points"></div>
-  <button id="btnNext" class="btn-nav" aria-label="Suivant"><i class="fa-solid fa-chevron-right"></i></button>
+  <button id="btnPrev" class="btn-nav" type="button" aria-label="Diapositive précédente"><i class="fa-solid fa-chevron-left"></i></button>
+  <div id="points-nav"></div>
+  <button id="btnNext" class="btn-nav" type="button" aria-label="Diapositive suivante"><i class="fa-solid fa-chevron-right"></i></button>
 </div>
 
 <script>
 (function () {
+  "use strict";
+
+  /* ---------- Musique : « Douce nuit » (Gruber, 1818, domaine public), synthétisée dans le navigateur ---------- */
+  const musique = (function () {
+    const btn = document.getElementById('musique');
+    const txt = document.getElementById('musiqueTxt');
+    let ctx = null, maitre = null, actif = false, pauseVideo = false, timer = null, prochain = 0, idx = 0;
+    const F = { C4:261.63, D4:293.66, E4:329.63, F4:349.23, G4:392.00, A4:440.00, B4:493.88, C5:523.25, D5:587.33, E5:659.25, F5:698.46, G3:196.00, C3:130.81, F3:174.61, G2:98.00 };
+    const air = [
+      ['G4',3,'C3'],['A4',1],['G4',2],['E4',6],
+      ['G4',3,'C3'],['A4',1],['G4',2],['E4',6],
+      ['D5',4,'G2'],['D5',2],['B4',6,'G3'],
+      ['C5',4,'C3'],['C5',2],['G4',6],
+      ['A4',4,'F3'],['A4',2],['C5',3],['B4',1],['A4',2],
+      ['G4',3,'C3'],['A4',1],['G4',2],['E4',6],
+      ['A4',4,'F3'],['A4',2],['C5',3],['B4',1],['A4',2],
+      ['G4',3,'C3'],['A4',1],['G4',2],['E4',6],
+      ['D5',4,'G2'],['D5',2],['F5',3],['D5',1],['B4',2],
+      ['C5',6,'C3'],['E5',6],
+      ['C5',3,'C3'],['G4',1],['E4',2],['G4',3,'G2'],['F4',1],['D4',2],
+      ['C4',12,'C3'],[null,6]
+    ];
+    const CROCHE = 0.36;
+    function note(freq, t, dur, vol, type) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = type; o.frequency.value = freq;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.03);
+      g.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+      o.connect(g); g.connect(maitre);
+      o.start(t); o.stop(t + dur + 0.05);
+    }
+    function planifier() {
+      if (ctx.currentTime > prochain + 1) prochain = ctx.currentTime + 0.1;
+      while (prochain < ctx.currentTime + 1.2) {
+        const [n, d, b] = air[idx];
+        const dur = d * CROCHE;
+        if (n) { note(F[n], prochain, dur * 1.6 + 0.4, 0.22, 'sine'); note(F[n] * 2, prochain, dur * 0.8, 0.03, 'sine'); }
+        if (b) note(F[b], prochain, 6 * CROCHE * 1.3, 0.12, 'triangle');
+        prochain += dur; idx = (idx + 1) % air.length;
+      }
+    }
+    function appliquer() {
+      btn.classList.toggle('on', actif);
+      btn.setAttribute('aria-pressed', String(actif));
+      txt.textContent = (actif && pauseVideo) ? 'En pause' : 'Musique';
+      if (!ctx) return;
+      maitre.gain.cancelScheduledValues(ctx.currentTime);
+      maitre.gain.setTargetAtTime((actif && !pauseVideo) ? 0.09 : 0, ctx.currentTime, 0.6);
+    }
+    function demarrer() {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        ctx = new AC();
+        maitre = ctx.createGain(); maitre.gain.value = 0;
+        const filtre = ctx.createBiquadFilter(); filtre.type = 'lowpass'; filtre.frequency.value = 2400;
+        const echo = ctx.createDelay(); echo.delayTime.value = 0.42;
+        const retour = ctx.createGain(); retour.gain.value = 0.28;
+        maitre.connect(filtre); filtre.connect(ctx.destination);
+        filtre.connect(echo); echo.connect(retour); retour.connect(echo); retour.connect(ctx.destination);
+        prochain = ctx.currentTime + 0.1;
+      }
+      if (ctx.state === 'suspended') ctx.resume();
+      if (!timer) timer = setInterval(planifier, 250);
+    }
+    btn.addEventListener('click', () => api.basculer());
+    const api = {
+      basculer() { actif = !actif; if (actif) demarrer(); appliquer(); },
+      pourVideo(v) { pauseVideo = v; appliquer(); }
+    };
+    return api;
+  })();
+
+  /* ---------- Navigation ---------- */
   const slides = Array.from(document.querySelectorAll('.slide'));
-  const points = document.getElementById('points');
+  const pointsNav = document.getElementById('points-nav');
   const compteur = document.getElementById('compteur');
+  const video = document.getElementById('video');
   let i = 0;
 
-  slides.forEach((_, idx) => {
-    const p = document.createElement('div');
-    p.className = 'point' + (idx === 0 ? ' actif' : '');
-    points.appendChild(p);
+  slides.forEach((s, idx) => {
+    const b = document.createElement('button');
+    b.className = 'pt'; b.type = 'button';
+    b.setAttribute('aria-label', (idx + 1) + '. ' + (s.dataset.titre || ''));
+    b.addEventListener('click', () => aller(idx));
+    pointsNav.appendChild(b);
   });
 
-  function afficher() {
+  function aller(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
     slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
-    Array.from(points.children).forEach((p, idx) => p.classList.toggle('actif', idx === i));
+    Array.from(pointsNav.children).forEach((p, idx) => p.classList.toggle('actif', idx === i));
     compteur.textContent = (i + 1) + ' / ' + slides.length;
     document.getElementById('btnPrev').disabled = i === 0;
     document.getElementById('btnNext').disabled = i === slides.length - 1;
+    slides[i].scrollTop = 0;
+    const estVideo = slides[i].dataset.video === '1';
+    if (estVideo && !video.getAttribute('src')) video.setAttribute('src', video.dataset.src);
+    if (!estVideo && video.getAttribute('src')) video.removeAttribute('src');
+    musique.pourVideo(estVideo);
+    if (history.replaceState) history.replaceState(null, '', '#' + (i + 1));
+  }
+  document.getElementById('btnPrev').addEventListener('click', () => aller(i - 1));
+  document.getElementById('btnNext').addEventListener('click', () => aller(i + 1));
+  document.addEventListener('keydown', e => {
+    if (e.target.matches('input, textarea')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') aller(i + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') aller(i - 1);
+    if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('notes');
+    if (e.key === 'm' || e.key === 'M') musique.basculer();
+  });
+  let tx = null, ty = null;
+  document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (tx === null) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5 && !e.target.closest('.quiz, .points, .lettre-papier, input, table')) aller(i + (dx < 0 ? 1 : -1));
+    tx = null;
+  });
+  document.getElementById('btnNotes').addEventListener('click', () => document.body.classList.toggle('notes'));
+
+  /* ---------- Petites étoiles de réussite ---------- */
+  function confettis(cible) {
+    const r = cible.getBoundingClientRect();
+    for (let n = 0; n < 14; n++) {
+      const s = document.createElement('span');
+      s.textContent = ['✦', '❄', '★', '✧'][n % 4];
+      s.style.cssText = 'position:fixed;z-index:9;pointer-events:none;color:' + ['#e8c87a', '#fff', '#e05a68', '#8fe0b0'][n % 4] + ';left:' + (r.left + r.width / 2) + 'px;top:' + (r.top + r.height / 2) + 'px;font-size:' + (0.8 + Math.random()) + 'rem;transition:transform .9s ease-out, opacity .9s;';
+      document.body.appendChild(s);
+      requestAnimationFrame(() => requestAnimationFrame(() => { s.style.transform = 'translate(' + (Math.random() * 220 - 110) + 'px,' + (Math.random() * -160 - 20) + 'px) rotate(' + (Math.random() * 360) + 'deg)'; s.style.opacity = '0'; }));
+      setTimeout(() => s.remove(), 1000);
+    }
   }
 
-  document.getElementById('btnPrev').addEventListener('click', () => { if (i > 0) { i--; afficher(); } });
-  document.getElementById('btnNext').addEventListener('click', () => { if (i < slides.length - 1) { i++; afficher(); } });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') { if (i < slides.length - 1) { i++; afficher(); } }
-    if (e.key === 'ArrowLeft') { if (i > 0) { i--; afficher(); } }
-  });
-  afficher();
+  /* ---------- Quiz ---------- */
+  function creerQuiz(el, questions) {
+    let q = 0, score = 0;
+    const lettres = ['A', 'B', 'C', 'D'];
+    const pts = () => score + ' point' + (score > 1 ? 's' : '');
+    function rendre() {
+      if (q >= questions.length) {
+        el.innerHTML = '<div class="carte q-fin"><div class="eyebrow">Bravo !</div><div class="score">' + score + ' / ' + questions.length + '</div><p class="lead">Joyeux Noël, vous êtes prêts pour la suite 🎉</p><div class="actions"><button class="btn ghost" type="button">Recommencer</button></div></div>';
+        el.querySelector('button').addEventListener('click', () => { q = 0; score = 0; rendre(); });
+        return;
+      }
+      const it = questions[q];
+      el.innerHTML =
+        '<div class="q-tete"><span>Question ' + (q + 1) + ' / ' + questions.length + '</span><span class="q-score">' + pts() + '</span></div>' +
+        '<div class="q-barre"><span style="width:' + (q / questions.length * 100) + '%"></span></div>' +
+        '<p class="q-question">' + it.q + '</p>' +
+        '<div class="q-options">' + it.o.map((o, k) => '<button class="q-opt" type="button" data-k="' + k + '"><span class="lettre">' + lettres[k] + '</span><span>' + o + '</span></button>').join('') + '</div>' +
+        '<div class="q-expli">' + it.e + '</div>' +
+        '<div class="q-nav"><button class="btn ghost q-prec" type="button"' + (q === 0 ? ' disabled style="opacity:.4"' : '') + ' aria-label="Question précédente"><i class="fa-solid fa-arrow-left"></i></button><button class="btn q-suiv" type="button" style="visibility:hidden">' + (q === questions.length - 1 ? 'Voir le score' : 'Question suivante') + ' <i class="fa-solid fa-arrow-right"></i></button></div>';
+      el.querySelectorAll('.q-opt').forEach(b => b.addEventListener('click', () => {
+        const k = +b.dataset.k;
+        el.querySelectorAll('.q-opt').forEach(x => { x.disabled = true; if (+x.dataset.k === it.r) x.classList.add('bonne'); });
+        if (k === it.r) { score++; confettis(b); } else b.classList.add('mauvaise');
+        el.querySelector('.q-expli').classList.add('visible');
+        el.querySelector('.q-suiv').style.visibility = 'visible';
+        el.querySelector('.q-score').textContent = pts();
+      }));
+      el.querySelector('.q-suiv').addEventListener('click', () => { q++; rendre(); });
+      el.querySelector('.q-prec').addEventListener('click', () => { if (q > 0) { q--; rendre(); } });
+    }
+    rendre();
+  }
 
-  // Neige légère
+  creerQuiz(document.getElementById('quizVideo'), [
+    { q: "D'après la vidéo, dans quel pays actuel commence l'histoire du Père Noël ?", o: ["En Finlande", "En Turquie", "Aux Pays-Bas"], r: 1, e: "En Turquie, à Myre, où vivait l'évêque Nicolas. Le pôle Nord, c'est venu bien plus tard !<br><b>Et chez vous ?</b> Où habite le Père Noël, d'après les enfants de votre pays ?" },
+    { q: "Ses origines remontent à quel siècle ?", o: ["Au IIIe siècle", "Au XIIe siècle", "Au XIXe siècle"], r: 0, e: "Au IIIe siècle : une légende de plus de 1 700 ans !" },
+    { q: "Saint Nicolas est devenu le patron, le protecteur…", o: ["des cuisiniers", "des chanteurs", "des enfants"], r: 2, e: "Des enfants. Voilà pourquoi il leur apporte des cadeaux le 6 décembre." },
+    { q: "Quel est le bon trajet de la légende ?", o: ["Turquie, Europe, États-Unis, puis retour en Europe", "États-Unis, Europe, Turquie", "Laponie, Turquie, États-Unis"], r: 0, e: "La légende voyage avec les migrations : de la Turquie à l'Europe, puis aux États-Unis, et elle revient en Europe avec un nouveau look." },
+    { q: "Aux Pays-Bas, saint Nicolas s'appelle…", o: ["Christkind", "Sinterklaas", "la Befana"], r: 1, e: "Sinterklaas ! Écoutez bien : « Sinterklaas » est devenu « Santa Claus » aux États-Unis." },
+    { q: "Vrai ou faux : Coca-Cola a inventé le costume rouge et blanc.", o: ["Vrai", "Faux"], r: 1, e: "Faux. Le Père Noël en rouge existait déjà. La marque l'a rendu très populaire avec ses publicités des années 1930." },
+    { q: "Vrai ou faux : on sait exactement où habite le Père Noël.", o: ["Vrai", "Faux"], r: 1, e: "Faux : pôle Nord, Laponie, Groenland… son adresse reste un mystère. 🎅" }
+  ]);
+
+  creerQuiz(document.getElementById('quizExpress'), [
+    { q: "Le grand repas du 24 décembre au soir s'appelle…", o: ["le goûter", "le réveillon", "le brunch"], r: 1, e: "Le réveillon de Noël. Et le 31 décembre ? Le réveillon de la Saint-Sylvestre !" },
+    { q: "Le gâteau de Noël en forme de tronc d'arbre, c'est…", o: ["la bûche de Noël", "la galette", "le macaron"], r: 0, e: "La bûche de Noël : au chocolat, au café, aux marrons ou glacée." },
+    { q: "En Provence, combien de desserts sur la table de Noël ?", o: ["7", "13", "24"], r: 1, e: "Les 13 desserts de Provence : fruits secs, nougat blanc et noir, pompe à l'huile…" },
+    { q: "Les petites figurines de la crèche provençale s'appellent…", o: ["les santons", "les nains", "les lutins"], r: 0, e: "Les santons, « petits saints » en provençal." },
+    { q: "Les petits assistants du Père Noël s'appellent…", o: ["les facteurs", "les lutins", "les pompiers"], r: 1, e: "Les lutins ! Ce soir, c'était vous 😉" },
+    { q: "Le compagnon sévère de saint Nicolas, c'est…", o: ["le Grinch", "le Père Fouettard", "le Père Lustucru"], r: 1, e: "Le Père Fouettard, qui s'occupe des enfants pas très sages." },
+    { q: "Quelle ville française se présente comme la « capitale de Noël », avec l'un des plus anciens marchés de Noël d'Europe ?", o: ["Marseille", "Strasbourg", "Nice"], r: 1, e: "Strasbourg, en Alsace : son Christkindelsmärik existe depuis 1570." },
+    { q: "Au Québec, « le temps des Fêtes », c'est…", o: ["la période de Noël au jour de l'An", "une fête en été", "un marché du dimanche"], r: 0, e: "La période de Noël au jour de l'An. On se souhaite « Joyeuses Fêtes ! »" },
+    { q: "En France, au début de janvier, on partage…", o: ["la galette des rois", "la bûche", "la dinde"], r: 0, e: "La galette des rois. Qui trouve la fève devient le roi ou la reine… et porte la couronne !" }
+  ]);
+
+  /* ---------- Tableau des points ---------- */
+  (function () {
+    const zone = document.getElementById('tableauPoints');
+    ['Corina', 'Jonathan', 'César', 'Invité'].forEach(nom => {
+      const d = document.createElement('div');
+      d.className = 'joueur';
+      d.innerHTML = '<input type="text" value="' + nom + '" aria-label="Prénom"><button type="button" aria-label="Retirer un point">−</button><span class="val">0</span><button type="button" aria-label="Ajouter un point">+</button>';
+      const val = d.querySelector('.val');
+      const [moins, plus] = d.querySelectorAll('button');
+      moins.addEventListener('click', () => { val.textContent = Math.max(0, +val.textContent - 1); });
+      plus.addEventListener('click', () => { val.textContent = +val.textContent + 1; confettis(plus); });
+      zone.appendChild(d);
+    });
+  })();
+
+  /* ---------- Minuteurs ---------- */
+  document.querySelectorAll('.minuteur').forEach(m => {
+    const total = +m.dataset.secondes; let reste = total, t = null;
+    const aff = m.querySelector('.affichage'), go = m.querySelector('.mt-go');
+    const montrer = () => { aff.textContent = String(Math.floor(reste / 60)).padStart(2, '0') + ':' + String(reste % 60).padStart(2, '0'); };
+    go.addEventListener('click', () => {
+      if (t) { clearInterval(t); t = null; go.innerHTML = '<i class="fa-solid fa-play"></i>'; return; }
+      if (reste <= 0) { reste = total; m.classList.remove('fini'); }
+      go.innerHTML = '<i class="fa-solid fa-pause"></i>';
+      t = setInterval(() => { reste--; montrer(); if (reste <= 0) { clearInterval(t); t = null; m.classList.add('fini'); go.innerHTML = '<i class="fa-solid fa-play"></i>'; } }, 1000);
+    });
+    m.querySelector('.mt-reset').addEventListener('click', () => { clearInterval(t); t = null; reste = total; m.classList.remove('fini'); go.innerHTML = '<i class="fa-solid fa-play"></i>'; montrer(); });
+    montrer();
+  });
+
+  /* ---------- Lettre de Gaston ---------- */
+  const erreurs = Array.from(document.querySelectorAll('#lettreGaston .err'));
+  erreurs.forEach(e => e.addEventListener('click', () => e.classList.toggle('revele')));
+  document.getElementById('revelerUne').addEventListener('click', () => { const e = erreurs.find(x => !x.classList.contains('revele')); if (e) { e.classList.add('revele'); confettis(e); } });
+  document.getElementById('revelerTout').addEventListener('click', () => erreurs.forEach(e => e.classList.add('revele')));
+  document.getElementById('cacherTout').addEventListener('click', () => erreurs.forEach(e => e.classList.remove('revele')));
+
+  /* ---------- Décor ---------- */
+  const g = document.getElementById('guirlande');
+  for (let n = 0; n < 34; n++) g.appendChild(document.createElement('span'));
   const champ = document.getElementById('flocons');
-  const symboles = ['❄', '❅', '❆'];
-  for (let n = 0; n < 28; n++) {
+  const sym = ['❄', '❅', '❆', '·'];
+  for (let n = 0; n < 30; n++) {
     const f = document.createElement('div');
     f.className = 'flocon';
-    f.textContent = symboles[Math.floor(Math.random() * symboles.length)];
+    f.textContent = sym[n % sym.length];
     f.style.left = Math.random() * 100 + 'vw';
-    f.style.fontSize = (0.8 + Math.random() * 1.4) + 'rem';
-    f.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
-    f.style.setProperty('--derive', (Math.random() * 60 - 30) + 'px');
-    const duree = 10 + Math.random() * 12;
-    f.style.animationDuration = duree + 's';
-    f.style.animationDelay = (-Math.random() * duree) + 's';
+    f.style.fontSize = (0.7 + Math.random() * 1.3) + 'rem';
+    f.style.opacity = (0.25 + Math.random() * 0.5).toFixed(2);
+    f.style.setProperty('--derive', (Math.random() * 80 - 40) + 'px');
+    const d = 12 + Math.random() * 14;
+    f.style.animationDuration = d + 's';
+    f.style.animationDelay = (-Math.random() * d) + 's';
     champ.appendChild(f);
   }
+
+  const depart = parseInt((location.hash || '').slice(1), 10);
+  aller(Number.isFinite(depart) ? depart - 1 : 0);
 })();
 </script>
-
 </body>
 </html>
